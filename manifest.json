@@ -1,0 +1,41 @@
+{
+  "resources": [
+    {
+      "id": "ai-video-creator-toolkit",
+      "slug": "ai-video-creator-toolkit",
+      "title": "AI Video Creator Toolkit",
+      "description": "Ten repositories, setup guidance, fifteen prompts and three practical workflows for making video with code.",
+      "category": [
+        "AI",
+        "Coding"
+      ],
+      "tags": [
+        "video",
+        "agents",
+        "remotion"
+      ],
+      "resourceType": [
+        "Toolkit",
+        "Guide"
+      ],
+      "version": "1.0.0",
+      "publishedAt": null,
+      "updatedAt": "2026-12-13",
+      "difficulty": "Beginner to intermediate",
+      "author": "Hasan Karlı",
+      "sourcePath": "ai/ai-video-creator-toolkit/README.md",
+      "githubUrl": "https://github.com/hasankarli/creator-toolkit/tree/main/ai/ai-video-creator-toolkit",
+      "canonicalUrl": "https://hasankarli.dev/resources/ai-video-creator-toolkit/",
+      "downloadUrl": "/resources/downloads/ai-video-creator-toolkit.zip",
+      "thumbnail": null,
+      "videoReferences": [],
+      "contents": [
+        "10 repositories",
+        "15 prompts",
+        "3 workflows"
+      ],
+      "license": "CC BY 4.0 (original text)",
+      "language": "en"
+    }
+  ]
+}
