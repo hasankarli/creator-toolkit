@@ -56,7 +56,14 @@
         "3 workflows"
       ],
       "license": "CC BY 4.0 (original text)",
-      "language": "en"
+      "language": "en",
+      "socialImage": {
+        "url": "https://hasankarli.dev/resources/share/ai-video-creator-toolkit-v1.png",
+        "width": 1200,
+        "height": 630,
+        "type": "image/png",
+        "alt": "AI Video Creator Toolkit: 10 GitHub repositories, 15 AI prompts and 3 workflows by Hasan Karlı, Software Engineer."
+      }
     }
   ]
 }
