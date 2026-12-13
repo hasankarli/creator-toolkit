@@ -28,7 +28,28 @@
       "canonicalUrl": "https://hasankarli.dev/resources/ai-video-creator-toolkit/",
       "downloadUrl": "/resources/downloads/ai-video-creator-toolkit.zip",
       "thumbnail": null,
-      "videoReferences": [],
+      "videoReferences": [
+        {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/hasankarlix/reel/Dg5XaxDxpVK/",
+          "publishedAt": "2026-12-13T17:04:38Z"
+        },
+        {
+          "platform": "tiktok",
+          "url": null,
+          "publishedAt": null
+        },
+        {
+          "platform": "facebook",
+          "url": null,
+          "publishedAt": null
+        },
+        {
+          "platform": "youtube",
+          "url": null,
+          "publishedAt": null
+        }
+      ],
       "contents": [
         "10 repositories",
         "15 prompts",
