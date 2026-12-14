@@ -1,0 +1,30 @@
+diff --git a/app.js b/app.js
+index e5c2d08..ccd9865 100644
+--- a/app.js
++++ b/app.js
+@@ -1,6 +1,5 @@
+ const selected = new Set();
+ const pricePerSeat = 12;
+-let total = 0;
+ 
+ for (const id of ["A1", "A2", "A3"]) {
+   const button = document.createElement("button");
+@@ -13,7 +12,6 @@ for (const id of ["A1", "A2", "A3"]) {
+     } else {
+       selected.add(id);
+     }
+-    total += pricePerSeat;
+     button.setAttribute("aria-pressed", String(selected.has(id)));
+     renderSummary();
+   });
+@@ -22,7 +20,10 @@ for (const id of ["A1", "A2", "A3"]) {
+ 
+ function renderSummary() {
+   const count = selected.size;
++  const total = count * pricePerSeat;
+   document.querySelector("#count").textContent = `${count} ${count === 1 ? "seat" : "seats"} selected`;
+   document.querySelector("#total").textContent = `$${total.toFixed(2)}`;
+   document.querySelector("#checkout").disabled = total === 0;
+ }
++
++renderSummary();

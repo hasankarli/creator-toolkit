@@ -64,6 +64,51 @@
         "type": "image/png",
         "alt": "AI Video Creator Toolkit: 10 GitHub repositories, 15 AI prompts and 3 workflows by Hasan Karlı, Software Engineer."
       }
+    },
+    {
+      "id": "orca-parallel-coding-agent-toolkit",
+      "slug": "orca-parallel-coding-agent-toolkit",
+      "title": "Orca — Parallel Coding Agent Toolkit",
+      "description": "Run coding agents in separate Git worktrees, compare their changes and merge a reviewed fix.",
+      "category": [
+        "AI",
+        "Coding"
+      ],
+      "tags": [
+        "orca",
+        "git",
+        "worktrees",
+        "coding-agents"
+      ],
+      "resourceType": [
+        "Toolkit",
+        "Guide"
+      ],
+      "version": "1.0.0",
+      "publishedAt": "2026-12-14",
+      "updatedAt": "2026-12-14",
+      "difficulty": "Intermediate",
+      "author": "Hasan Karlı",
+      "sourcePath": "ai/orca-parallel-coding-agent-toolkit/README.md",
+      "githubUrl": "https://github.com/hasankarli/creator-toolkit/tree/main/ai/orca-parallel-coding-agent-toolkit",
+      "canonicalUrl": "https://hasankarli.dev/resources/orca-parallel-coding-agent-toolkit/",
+      "downloadUrl": "/resources/downloads/orca-parallel-coding-agent-toolkit.zip",
+      "thumbnail": "/resources/share/orca-parallel-coding-agent-toolkit-v1.png",
+      "videoReferences": [],
+      "contents": [
+        "Setup and security checklist",
+        "Same-task demo and prompts",
+        "Review, merge and conflict handling"
+      ],
+      "license": "CC BY 4.0 (documentation) and MIT (synthetic fixture)",
+      "language": "en",
+      "socialImage": {
+        "url": "https://hasankarli.dev/resources/share/orca-parallel-coding-agent-toolkit-v1.png",
+        "width": 1200,
+        "height": 630,
+        "type": "image/png",
+        "alt": "Orca Parallel Coding Agent Toolkit by Hasan Karlı. One Git baseline branches into Claude Code, Codex and OpenCode."
+      }
     }
   ]
 }

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seat Picker</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui,sans-serif; color: #edf0dd; background: #141b18; }
+body { max-width: 470px; margin: 10vh auto; padding: 20px; }
+main { background:#232e28; padding:30px; border-radius:22px; border:1px solid #46584d; }
+small { color:#bad2a6; letter-spacing:.18em; font-weight:700; }
+h1 { margin:.3em 0 .7em; font-size:clamp(32px,8vw,48px); letter-spacing:-.05em; }
+#seats { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+button { border:1px solid #6b8272; border-radius:10px; background:#19221e; color:inherit; min-height:46px; font:inherit; padding:.55em; }
+button[aria-pressed="true"] { background:#c7e39e; color:#17231c; }
+#summary { display:flex; align-items:center; justify-content:space-between; margin:26px 0 12px; }
+#total { font-size:32px; color:#e7e6a4; font-weight:800; }
+#checkout { width:100%; background:#c7e39e; color:#19221e; font-weight:700; }
+#checkout:disabled { opacity:.35; }
+</style>
+<main>
+  <small>FIELD THEATRE</small>
+  <h1>Pick your seats</h1>
+  <p>Select any seats to reserve. Each seat is $12.</p>
+  <div id="seats" aria-label="Available seats"></div>
+  <div id="summary" aria-live="polite"><span id="count">0 seats selected</span><span id="total">$0.00</span></div>
+  <button type="button" id="checkout" disabled>Continue</button>
+</main>
+<script src="app.js" defer></script>
+</html>
