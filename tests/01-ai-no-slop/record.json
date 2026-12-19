@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "publishedNumber": 1,
+  "case": "01-ai-no-slop",
+  "slug": "ai-no-slop",
+  "title": "3,000 PRs in 30 Days Without AI Slop",
+  "kind": "commentary",
+  "status": "published",
+  "tool": {
+    "name": "Grokbot team workflow (lint rules, folder boundaries, verification before auto-merge)",
+    "version": null,
+    "url": null,
+    "license": null
+  },
+  "testedOn": null,
+  "publishedOn": "2026-12-07",
+  "claim": "Lauren Tan (Grokbot team), in her AI Engineer Code Summit talk \"All Code Is Slop (Except Mine)\", described turning recurring AI mistakes into lint rules, enforcing folder boundaries, and spending about 70% of tokens on verification before auto-merging.",
+  "method": "We did not run a test. The video summarises the speaker's talk and attributes every figure to her. No code, repository or numbers of ours are involved.",
+  "setup": {
+    "models": [],
+    "runs": null,
+    "environment": null
+  },
+  "results": [
+    {
+      "label": "Pull requests merged per month, as quoted in our script (the speaker's statement; not verified by us)",
+      "value": "about 11,000",
+      "note": "Speaker's figure for her team, as it appears in our script. A monthly count; we did not reconcile it with the 30-day figure below."
+    },
+    {
+      "label": "Revert rate, as reported by the speaker (not verified by us)",
+      "value": "about 0.5%",
+      "note": "Speaker's figure for her team."
+    },
+    {
+      "label": "Share of tokens spent on verification, as reported by the speaker (not verified by us)",
+      "value": "about 70%",
+      "note": "Speaker's figure; the video says verification includes browser checks, state charts and formal proofs."
+    },
+    {
+      "label": "Pull requests in 30 days, as quoted in our script (the speaker's statement; the video title figure; not verified by us)",
+      "value": "3,000",
+      "note": "Attributed to the speaker in the video. A 30-day count; both this and the monthly figure are her statements as quoted in our script, and we did not reconcile them."
+    }
+  ],
+  "verdict": "Your codebase is your best prompt. Fix the guardrails, and agents ship gold.",
+  "limits": [
+    "Commentary on one conference talk; all numbers are the speaker's and were not independently verified.",
+    "No test of our own, no comparison with a control, and no definition of \"slop\" beyond the speaker's framing.",
+    "The numbers describe one team's codebase and workflow and may not transfer to other teams."
+  ],
+  "prompts": [],
+  "videos": {
+    "youtube": "https://www.youtube.com/shorts/vP6jhYTGGfo",
+    "instagram": null,
+    "tiktok": null,
+    "facebook": null
+  },
+  "sources": []
+}

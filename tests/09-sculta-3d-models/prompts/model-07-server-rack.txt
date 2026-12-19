@@ -1,0 +1,11 @@
+# 07_server_rack: generation prompt
+
+Assignment (from the orchestrator): "server rack"
+
+Shared requirements: genuinely detailed, named parts, PBR materials, semantic bevels; assets 15-20 keep moving parts separate with sensible pivots.
+
+Design brief written by the generating model before authoring:
+
+Posts, plinth and top with cable holes, mounting rails, two 1U-style servers with drive bays, GPU node with grilles, storage, switch with ports and LEDs, patch panel with cables, UPS with screen, handles.
+
+Generator: Claude Sonnet 5.5 (claude-sonnet-5-5), writing Sculta-Pipe by hand. No external 3D generator, no downloaded meshes or textures.

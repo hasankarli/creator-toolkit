@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "publishedNumber": 3,
+  "case": "03-model-routing",
+  "slug": "model-routing",
+  "title": "Why the Cheaper AI Model Can Cost More",
+  "kind": "commentary",
+  "status": "published",
+  "tool": {
+    "name": "Baseten Router",
+    "version": null,
+    "url": "https://www.baseten.co/blog/introducing-baseten-router/",
+    "license": null
+  },
+  "testedOn": null,
+  "publishedOn": "2026-12-10",
+  "claim": "Baseten says its router weighs each model's predicted chance of success and expected cost before a job starts, and reported 72% lower cost with a 0.8-percentage-point pass-rate gap versus using Claude Opus 5.5 on every task, on three held-out benchmarks. Philip Kiely presented the idea in an AI Engineer Code Summit talk.",
+  "method": "We did not benchmark Baseten's router. The video applies the idea to an illustrated Studio export bug (a soundtrack that cuts out): start with GPT-6.2 Sol when the component and tests are clear, check for music at 25 seconds and a clean fade, give Sol one focused retry, then send the patch and the failed checks to GPT-6.2 Astra. A fixed sample token bundle priced at OpenAI's published Standard API rates shows how costs add up across attempts.",
+  "setup": {
+    "models": [
+      "GPT-6.2 Sol",
+      "GPT-6.2 Astra"
+    ],
+    "runs": null,
+    "environment": "Illustrative scenario only; no measured runs are shown in the published video."
+  },
+  "results": [
+    {
+      "label": "Cost reduction reported by Baseten versus Claude Opus 5.5 on every task (vendor figure, three held-out benchmarks)",
+      "value": "72% lower",
+      "note": "Baseten's number; not reproduced by us."
+    },
+    {
+      "label": "Pass-rate gap reported by Baseten versus the Opus 5.5 baseline (vendor figure)",
+      "value": "0.8 percentage points",
+      "note": "Baseten's number; not reproduced by us."
+    },
+    {
+      "label": "Illustrative cost of one sample token bundle on Sol, at published Standard API rates",
+      "value": "$0.03",
+      "note": "Worked example, not a measurement."
+    },
+    {
+      "label": "Illustrative cost of the same bundle on Astra",
+      "value": "$0.12",
+      "note": "Worked example, not a measurement."
+    },
+    {
+      "label": "Illustrative cost of two Sol attempts",
+      "value": "$0.06",
+      "note": "Worked example, not a measurement."
+    },
+    {
+      "label": "Illustrative cost of Sol then Astra",
+      "value": "$0.15",
+      "note": "Worked example, not a measurement."
+    }
+  ],
+  "verdict": "Every attempt counts toward the bill.",
+  "limits": [
+    "Commentary: the 72% and 0.8-point figures are Baseten's own, from its benchmarks and a talk, and were not reproduced.",
+    "The cost comparison is arithmetic on a fixed sample token bundle, not a measured run; real token use varies per task and per attempt.",
+    "The Studio bug is an illustration of a routing rule, not a test of whether the rule works.",
+    "Model prices were the published Standard API rates at the time of the video and may have changed."
+  ],
+  "prompts": [],
+  "videos": {
+    "youtube": "https://www.youtube.com/shorts/B_0eNrbWXes",
+    "instagram": null,
+    "tiktok": null,
+    "facebook": null
+  },
+  "sources": [
+    {
+      "label": "Philip Kiely, AI Engineer Code Summit talk (Baseten)",
+      "url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw&t=521s"
+    },
+    {
+      "label": "Baseten Router announcement and benchmark",
+      "url": "https://www.baseten.co/blog/introducing-baseten-router/"
+    },
+    {
+      "label": "OpenAI API pricing",
+      "url": "https://developers.openai.com/api/docs/pricing?context-length=short"
+    }
+  ]
+}

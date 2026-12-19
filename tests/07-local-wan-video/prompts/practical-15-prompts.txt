@@ -1,0 +1,15 @@
+1. **Product reveal:** A graphite speaker centered on a dark stone pedestal. Slow camera push, narrow warm rim light, fixed body silhouette and no text.
+2. **Screen reflection:** Use the supplied phone image. Keep its outline fixed while a soft window reflection slides across the glass. Keep artwork legible.
+3. **Material test:** One brushed aluminum cylinder, small slow turn, broad rectangular key light, black background and stable contact shadow.
+4. **Macro detail:** Close-up of one physical USB-C port on an unbranded computer. Slow lateral slide, consistent connector geometry, no disconnected cables.
+5. **Reflective objects:** Three objects, one chrome and two translucent glass. Slow orbit over polished black stone. Keep the spacing and number of objects unchanged.
+6. **Cable motion:** A single cloth-braided cable rests on a desk. Camera tracks from connector to device. The cable moves subtly near the connector.
+7. **Camera-only motion:** Preserve the supplied still. Do a short, smooth dolly right. Keep the desk and all props in the same place.
+8. **Lighting-only motion:** Fixed camera on dark ceramic headphones, slow amber lighting sweep. Preserve the earcup shape and the product framing.
+9. **Atmosphere plate:** A quiet hazy technology studio wall, soft spotlight sweep, empty foreground and no people or letters. Leave room for a title.
+10. **Texture background:** Macro of a dark layered circuit board, small highlight moving across a surface, shallow focus and no invented brand text.
+11. **Screen-safe cutaway:** An empty monitor with blank dark glass and an even border. Lock the camera just off-center so an editor can replace the screen.
+12. **Depth test:** A small front glass plate, a metal object behind it, and one quiet background shape. Gentle camera movement should create distinct parallax.
+13. **Clean opening frame:** Begin with a single centered device already visible. Add a measured forward move, and keep the start and end frames usable.
+14. **Image constraint:** Preserve the face, proportions and colors of my source object. Change only background light direction. Stop if the subject drifts.
+15. **Prompt an agent for a review:** Without running inference, inspect the existing clip and metadata. Compare first, middle and last frames with my prompt. Flag drift, artifacts and mismatched dimensions, then propose one change.

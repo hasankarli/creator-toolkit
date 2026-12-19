@@ -1,0 +1,11 @@
+# 11_gear: generation prompt
+
+Assignment (from the orchestrator): "gear"
+
+Shared requirements: genuinely detailed, named parts, PBR materials, semantic bevels; assets 15-20 keep moving parts separate with sensible pivots.
+
+Design brief written by the generating model before authoring:
+
+40-tooth wheel with recessed web and six windows, raised hub, 14-tooth pinion, shaft, key and set collar.
+
+Generator: Claude Sonnet 5.5 (claude-sonnet-5-5), writing Sculta-Pipe by hand. No external 3D generator, no downloaded meshes or textures.

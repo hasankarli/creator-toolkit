@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "publishedNumber": 9,
+  "case": "10-sculta",
+  "slug": "sculta-3d-models",
+  "title": "AI Built 20 3D Models Without Blender. Then I Checked the Gears.",
+  "kind": "own-test",
+  "status": "published",
+  "tool": {
+    "name": "Sculta",
+    "version": "0.4.7",
+    "url": "https://github.com/wrong-nebula/sculta",
+    "license": "GPL-3.0-or-later"
+  },
+  "testedOn": "2026-12-14",
+  "publishedOn": "2026-12-16",
+  "claim": "Sculta is an open-source tool that lets an AI agent build 3D models without opening Blender: the agent writes code and Sculta creates the geometry.",
+  "method": "One AI agent was asked to build 20 different 3D models by writing Sculta code from an assignment per model, after the model wrote its own design brief. The models were exported as GLB files and opened in Blender 5.3.0 and loaded with Three.js. For one model, a planetary gear set, we then ran Sculta's build check (sculta eval) and its separate check (sculta lint), measured the volume where gear teeth overlap with Sculta and with an independent Blender boolean, and measured again after turning the center gear 10 degrees.",
+  "setup": {
+    "models": [
+      "Claude Sonnet 5.5 (claude-sonnet-5-5), as the generating agent"
+    ],
+    "runs": 1,
+    "environment": "Sculta 0.4.7 native binary, Blender 5.3.0, Three.js 0.187; one computer. Models built 2026-12-14, checks repeated 2026-12-15."
+  },
+  "results": [
+    {
+      "label": "Models that opened in Blender, of 20",
+      "value": "20",
+      "note": "Blender 5.3.0 imported each GLB."
+    },
+    {
+      "label": "Models that loaded in Three.js, of 20",
+      "value": "20",
+      "note": "Parsed with GLTFLoader in the repeat run; an earlier run also rendered them."
+    },
+    {
+      "label": "Models whose first build failed, of 20",
+      "value": "14",
+      "note": "12 were code Sculta does not accept, 2 were geometry errors. The agent fixed all of them."
+    },
+    {
+      "label": "Tooth overlap per gear pair (3 pairs), cubic millimetres",
+      "value": "178.08",
+      "note": "Same value from Sculta's boolean and from an independent Blender boolean; about 1.9% of the center gear's volume per pair. Never zero across 20 rotation positions in one tooth pitch (171.6 to 178.1)."
+    },
+    {
+      "label": "sculta eval on the gear model",
+      "value": "OK, no warnings",
+      "note": "Strict is the default."
+    },
+    {
+      "label": "sculta lint on the gear model",
+      "value": "10 findings",
+      "note": "Includes all three overlapping gear pairs. Not all 10 are faults; some are probably intended contact."
+    },
+    {
+      "label": "Overlap per pair after turning the center gear 10 degrees, cubic millimetres",
+      "value": "0",
+      "note": "Sculta and Blender agree. The outer gears still overlap the ring gear by 0.1 to 0.3 mm3, unchanged."
+    },
+    {
+      "label": "Ring gear overlap if the three outer gears are turned 10 degrees instead, cubic millimetres per pair",
+      "value": "377 to 389",
+      "note": "The collision moves to the ring gear."
+    }
+  ],
+  "verdict": "The model looks right. But that doesn't mean it's built correctly. One machine passed the build check (sculta eval), yet its gear teeth pass through each other. The separate check (sculta lint) reports it. One project, one run, Sculta v0.4.7. This is not a benchmark.",
+  "limits": [
+    "One agent, one tool version, one computer, one run.",
+    "Whether the gears would turn was not tested; no physics or print test.",
+    "The overlap may not have been intended. The assignment for this model was \"exploded assembly with separate components\"; the planetary gear design was the generating model's own design brief, in which overlapping teeth are not expected.",
+    "Only one model was inspected in depth; the other 19 were not checked for overlaps.",
+    "Cost and speed against other tools were not measured.",
+    "Sculta's lint reports 10 findings on this model, and not every one is necessarily a fault.",
+    "Shown 3D scenes use our own materials and lighting; some animations are illustrative."
+  ],
+  "prompts": [
+    {
+      "title": "Model 11: gear (assignment and model-written design brief)",
+      "file": "prompts/model-11-gear.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Model 15: planetary gear assembly (assignment and model-written design brief)",
+      "file": "prompts/model-15-planetary-gear-assembly.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Model 05: CPU processor (assignment and model-written design brief)",
+      "file": "prompts/model-05-cpu-processor.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Model 07: server rack (assignment and model-written design brief)",
+      "file": "prompts/model-07-server-rack.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Model 09: laptop-inspired model (assignment and model-written design brief)",
+      "file": "prompts/model-09-laptop.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "The two checks: build check and lint",
+      "file": "prompts/check-commands.txt",
+      "kind": "command"
+    }
+  ],
+  "videos": {
+    "youtube": "https://www.youtube.com/shorts/z2Ui5T30BKQ",
+    "instagram": null,
+    "tiktok": null,
+    "facebook": null
+  },
+  "sources": [
+    {
+      "label": "Sculta on GitHub",
+      "url": "https://github.com/wrong-nebula/sculta"
+    },
+    {
+      "label": "Blender",
+      "url": "https://www.blender.org"
+    }
+  ]
+}

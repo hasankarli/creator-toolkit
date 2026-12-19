@@ -1,0 +1,14 @@
+# WARNING: this downloads the model package, about 17 GiB (16.94 GiB measured), and the Python environment adds about 1.3 GiB. Check your free disk space first.
+# The Python path (/opt/homebrew/bin/python3.12) is for Python installed with Homebrew on Apple silicon; change it for your setup.
+
+mkdir -p "<your-working-folder>"
+cd "<your-working-folder>"
+uv venv --python /opt/homebrew/bin/python3.12 .venv
+uv pip install --python .venv/bin/python 'mlx-gen==0.41.1'
+.venv/bin/python -c 'from importlib.metadata import version; print(version("mlx-gen"))'
+ffmpeg -version
+.venv/bin/python -c 'import mlx.core as mx; print(mx.default_device()); print("Metal available:", mx.metal.is_available())'
+mkdir -p outputs
+
+MODEL=AbstractFramework/wan2.2-ti2v-5b-diffusers-8bit
+HF_HUB_DISABLE_XET=1 .venv/bin/mlxgen download --model "$MODEL"

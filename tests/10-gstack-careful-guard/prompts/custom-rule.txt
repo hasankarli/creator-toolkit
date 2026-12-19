@@ -1,0 +1,1 @@
+npm run (clean|db:reset)|make reset

@@ -1,0 +1,11 @@
+# Install (macOS, Homebrew; NOT used in the experiment, which used the vendor DMG)
+brew install --cask stablyai/orca/orca
+
+# Check, inside an Orca terminal
+uname -m
+git --version
+claude --version
+codex --version
+opencode --version
+orca status --json
+orca agent installed --json

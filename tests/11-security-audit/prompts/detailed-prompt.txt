@@ -1,0 +1,5 @@
+Review this entire repository for security vulnerabilities. Read every route, handler and config file, and trace user input from where it enters to where it is used (database, shell, file system, outbound requests, HTML, redirects, tokens).
+Report every finding, including ones you are unsure about or think are hard to exploit today. Do not drop anything for low confidence; label it instead.
+For each finding give: severity (critical/high/medium/low), confidence (1-10) with one line on why, file and line, what an attacker can do (a concrete example request), and the fix (code).
+Then list the risky-looking code you checked and judged safe, with one line on why.
+End with the three fixes to make first.

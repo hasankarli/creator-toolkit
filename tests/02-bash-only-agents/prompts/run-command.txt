@@ -1,0 +1,8 @@
+# Same command for both toolsets; only the --tools value changed.
+# File-tool run:  --tools "Read,Edit,Grep,Glob"
+# Bash-only run:  --tools "Bash"
+# WARNING: with --permission-mode bypassPermissions and the Bash tool the agent can run ANY shell command without asking you.
+# Run this only in a throwaway copy of the project inside a container or virtual machine, never on a folder or computer you care about.
+claude -p "Rename every use of oldApi to newApi in all files under src/. Do not run tests." \
+  --tools "Bash" --permission-mode bypassPermissions --no-session-persistence \
+  --strict-mcp-config --output-format stream-json --verbose --model sonnet

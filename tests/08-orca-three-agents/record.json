@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "publishedNumber": 8,
+  "case": "08-orca",
+  "slug": "orca-three-agents",
+  "title": "I Gave 3 Coding Agents the Same Bug. One Changed Nothing.",
+  "kind": "own-test",
+  "status": "published",
+  "tool": {
+    "name": "Orca",
+    "version": "1.4.310",
+    "url": "https://github.com/stablyai/orca",
+    "license": "MIT"
+  },
+  "testedOn": "2026-12-14",
+  "publishedOn": "2026-12-14",
+  "claim": "Orca describes itself as a free, open-source tool for managing multiple coding agents, giving each agent its own Git worktree.",
+  "method": "We gave Claude Code, Codex and OpenCode the identical bug-fix task on a small dependency-free seat-picker app, each in its own Git worktree of one workspace starting from the same commit. The task and acceptance list are in the prompts. Each fix was judged by clicking through the app in Chrome by hand with the sequence A1, A2, A1, A2, A3, A3, A1, A1 and checking seat count, total, Continue state and pressed states. The merge-conflict clip comes from a separate, controlled overlap test, not from the agents' work.",
+  "setup": {
+    "models": [
+      "Claude Code with Haiku 4.5",
+      "Codex with GPT-6-Luna (low reasoning)",
+      "OpenCode with Muse Ember 1.1 Free"
+    ],
+    "runs": 1,
+    "environment": "Orca 1.4.310 on Apple Silicon (macOS 27.2.1); Claude Code 2.1.312, Codex CLI 0.165.0, OpenCode 2.2.5"
+  },
+  "results": [
+    {
+      "label": "Agents that passed the manual browser check, of 3",
+      "value": "2",
+      "note": "Claude Code and OpenCode."
+    },
+    {
+      "label": "Agents whose diff was empty (0 bytes), of 3",
+      "value": "1",
+      "note": "Codex reported success but changed no file."
+    },
+    {
+      "label": "Claude Code (Haiku 4.5) time to finish",
+      "value": "59.69 s",
+      "note": "Passed."
+    },
+    {
+      "label": "OpenCode (Muse Ember 1.1 Free) time to finish",
+      "value": "51.69 s",
+      "note": "Passed."
+    },
+    {
+      "label": "Codex (GPT-6-Luna, low) time to finish",
+      "value": "12.10 s",
+      "note": "Empty diff; failed the browser check."
+    },
+    {
+      "label": "Unmodified baseline: total shown after a select/deselect sequence that should end at $0.00",
+      "value": "$96.00",
+      "note": "The bug accumulates charges on repeated toggling."
+    }
+  ],
+  "verdict": "Two fixed it; one didn't change a single line.",
+  "limits": [
+    "One task, one run per agent: not a ranking or a verdict on any product.",
+    "The agents ran different models and CLI settings, so differences are not attributable to the CLI alone.",
+    "Pass or fail was a manual browser click-through; no automated tests were written.",
+    "Times are wall-clock from start to each agent's completion marker.",
+    "Separate worktrees can still conflict: the merge-conflict clip is a separate controlled overlap test and Orca did not resolve it.",
+    "Building features in parallel was not tested; the video's claim rests on Orca's documented workflow.",
+    "Orca is free; agent subscriptions or API use may cost money. Actual charges were not measured.",
+    "The Homebrew install command is documented but was not run; the DMG was used."
+  ],
+  "prompts": [
+    {
+      "title": "The exact bug-fix task sent to all three agents",
+      "file": "prompts/same-task-prompt.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "OpenCode permission rules used in the run",
+      "file": "prompts/opencode-jsonc.txt",
+      "kind": "config"
+    },
+    {
+      "title": "Prompt templates: independent candidates, decompose, worker, review, conflict (not part of the measured run)",
+      "file": "prompts/prompt-templates.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Install and version-check commands (Homebrew path unverified)",
+      "file": "prompts/check-commands.txt",
+      "kind": "command"
+    }
+  ],
+  "videos": {
+    "youtube": "https://www.youtube.com/shorts/4m62NS-s1Qg",
+    "instagram": null,
+    "tiktok": null,
+    "facebook": null
+  },
+  "sources": [
+    {
+      "label": "Orca install guide",
+      "url": "https://orca.dev/docs/install"
+    },
+    {
+      "label": "Orca 1.4.310 release",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.310"
+    },
+    {
+      "label": "Claude Code setup",
+      "url": "https://code.claude.com/docs/en/setup"
+    },
+    {
+      "label": "Codex CLI",
+      "url": "https://developers.openai.com/codex/cli/"
+    },
+    {
+      "label": "OpenCode docs",
+      "url": "https://opencode.ai/docs/"
+    },
+    {
+      "label": "Orca Parallel Coding Agent Toolkit (full guide, seat-picker app, passing patches)",
+      "url": "https://github.com/hasankarli/creator-toolkit/tree/main/ai/orca-parallel-coding-agent-toolkit"
+    }
+  ]
+}

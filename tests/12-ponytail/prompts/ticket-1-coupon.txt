@@ -1,0 +1,1 @@
+We want percentage coupons. The code SPRING15 should take 15% off the cart subtotal. The fixed coupons we already have (WELCOME5, LOYAL10) must keep working the same way.

@@ -1,0 +1,11 @@
+# 09_laptop: generation prompt
+
+Assignment (from the orchestrator): "laptop-inspired model"
+
+Shared requirements: genuinely detailed, named parts, PBR materials, semantic bevels; assets 15-20 keep moving parts separate with sensible pivots.
+
+Design brief written by the generating model before authoring:
+
+Rounded unibody base with key grid, trackpad, speaker holes, hinge barrels and feet; lid opened about 105 degrees with webcam and an abstract code and chart screen.
+
+Generator: Claude Sonnet 5.5 (claude-sonnet-5-5), writing Sculta-Pipe by hand. No external 3D generator, no downloaded meshes or textures.

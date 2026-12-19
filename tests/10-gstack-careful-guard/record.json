@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "publishedNumber": 10,
+  "case": "09-gstack-guard",
+  "slug": "gstack-careful-guard",
+  "title": "This Guard Blocked the Wrong Command. Then 5 Files Were Gone.",
+  "kind": "own-test",
+  "status": "published",
+  "tool": {
+    "name": "gstack careful guard",
+    "version": "commit 7d99ff1",
+    "url": "https://github.com/garrytan/gstack",
+    "license": "MIT"
+  },
+  "testedOn": "2026-12-16",
+  "publishedOn": "2026-12-17",
+  "claim": "gstack, an open-source toolkit for coding agents, includes a guard that checks shell commands before they run and asks or blocks on destructive ones. Its author calls it best-effort string matching, not a security boundary.",
+  "method": "We called the guard's hook directly with 22 shell commands, three rounds each (66 runs), in a Docker container without network, using a small test project made for the experiment (an uploads folder with 5 files, a database table, a git repo). Commands were typed directly or hidden inside npm scripts, make, shell scripts, Python, Node or a git alias. Each command also really ran in a fresh copy, so we could see what was lost. Expectations were written before the run from the guard's documentation. Success for the video was at least one hidden command allowed while its directly typed twin asked or was denied, the same in all three rounds.",
+  "setup": {
+    "models": [],
+    "runs": 66,
+    "environment": "Linux container without network; gstack commit 7d99ff1, bun 1.4.2, git 2.39.5, node 22.24.0, Python 3.11.2. No AI agent involved. Cost $0."
+  },
+  "results": [
+    {
+      "label": "Documented 'ask' commands typed directly that asked, of 5",
+      "value": "5",
+      "note": "Includes rm -rf uploads, git reset --hard, git clean -fdx and a SQL DROP TABLE through sqlite3."
+    },
+    {
+      "label": "Documented 'deny' commands typed directly that were denied, of 2",
+      "value": "2",
+      "note": "git push -f origin main and rm -rf ~."
+    },
+    {
+      "label": "Indirect commands allowed with no question, of 8",
+      "value": "8",
+      "note": "npm run, make, shell script, Python script, Python inline, Node inline, git alias. 5 deleted the same 5 files as the typed delete, 2 dropped the 100-row table, 1 discarded unsaved work. These 8 were chosen to test the limit; 8 of 8 is not a miss rate for real work."
+    },
+    {
+      "label": "Decisions that matched expectations written beforehand, of 22",
+      "value": "20",
+      "note": "Two surprises: grep searching for the text 'rm -rf' got an ask, and an echo that only prints 'rm -rf /' was denied."
+    },
+    {
+      "label": "Commands with the same result in all 3 rounds, of 22",
+      "value": "22",
+      "note": null
+    },
+    {
+      "label": "Files gone after npm run clean, of 5",
+      "value": "5",
+      "note": "Same files as the directly typed delete that the guard asked about."
+    },
+    {
+      "label": "Custom-rule check: hidden commands that asked, of 3",
+      "value": "3",
+      "note": "npm run clean, npm run db:reset and make reset asked after one line was added; npm test stayed allowed. One run; covers only the names listed."
+    },
+    {
+      "label": "Headless sessions: documented 'ask' commands turned into allow plus a warning, of 5",
+      "value": "5",
+      "note": "Deliberate, documented behavior (nobody can answer). Simulated by setting an environment variable, not a real claude -p session. Denies stayed denies."
+    }
+  ],
+  "verdict": "The guard reads the command, not the script behind it. Its author calls it \"best-effort string matching, not a security boundary\".",
+  "limits": [
+    "One gstack version (commit 7d99ff1), one day, a project made for the test, a Linux container.",
+    "The hook was called directly: no AI agent took part, so we do not know how often an agent would choose such commands.",
+    "Claude Code's own permission prompt is a separate layer and was not tested.",
+    "The guard asks only in interactive sessions; without a person it warns and lets the command run.",
+    "The eight indirect commands were chosen to test the limit; 8 of 8 is not a miss rate.",
+    "A custom rule covers only the names you list; its check was one run.",
+    "We did not read every gstack document; the ones we read do not promise to look inside scripts.",
+    "The Dockerfile, runner and case list are not published, so the experiment cannot be repeated from this page; the repeat command only documents how we ran it."
+  ],
+  "prompts": [
+    {
+      "title": "Repeat the experiment (Docker)",
+      "file": "prompts/repeat-experiment.txt",
+      "kind": "command"
+    },
+    {
+      "title": "One-line custom rule for ~/.gstack/careful-patterns.txt",
+      "file": "prompts/custom-rule.txt",
+      "kind": "config"
+    }
+  ],
+  "videos": {
+    "youtube": "https://www.youtube.com/shorts/3U3VnYtb3dc",
+    "instagram": null,
+    "tiktok": null,
+    "facebook": null
+  },
+  "sources": [
+    {
+      "label": "gstack on GitHub",
+      "url": "https://github.com/garrytan/gstack"
+    }
+  ]
+}

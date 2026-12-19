@@ -1,0 +1,1227 @@
+[
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 12,
+    "case": "12-ponytail",
+    "slug": "ponytail",
+    "title": "Ponytail Claims Half the Code. I Ran 80 Tests.",
+    "kind": "own-test",
+    "status": "published",
+    "tool": {
+      "name": "Ponytail",
+      "version": "5.4.0",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT"
+    },
+    "testedOn": "2026-12-17",
+    "publishedOn": "2026-12-18",
+    "claim": "The Ponytail README claims '-53% code, -41% time, -26% cost, -45% tokens' from a benchmark of 39 tasks on Opus 5.5 with 5 runs each. It is a Claude Code skill whose rule is to act like a lazy senior developer.",
+    "method": "We ran four small tickets (a percentage coupon, a late-fee bug, a CSV export, input validation on a cart add function) on a small Node order/invoice library we wrote, with 5 runs without Ponytail and 5 with it, on two models: 40 runs per model, 80 in all. 'With' means Claude Code plus Ponytail's own Claude hooks at level full; slash-command skills were not loaded. Each run was graded by 6 hidden checks (4 core, 2 edge) that the agent never saw and that ran outside its folder; the checks were validated to fail on the base code and pass on a reference solution. Lines of code are source lines added, with medians across runs.",
+    "setup": {
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "runs": 80,
+      "environment": "Claude Code 2.1.346, no API key; no user-level instructions, skills or MCP servers; Bash enabled; 4 tickets x 5 repeats x 2 arms per model"
+    },
+    "results": [
+      {
+        "label": "Source lines added, median change with Ponytail, Opus",
+        "value": "-39%",
+        "note": "Ponytail claims -53%; total 359 to 209 lines"
+      },
+      {
+        "label": "Source lines added, median change with Ponytail, Sonnet",
+        "value": "-33%",
+        "note": "Total 230 to 162 lines"
+      },
+      {
+        "label": "Output tokens, median change with Ponytail, Opus",
+        "value": "-27%",
+        "note": "Ponytail claims -45%"
+      },
+      {
+        "label": "Output tokens, median change with Ponytail, Sonnet",
+        "value": "-9%",
+        "note": null
+      },
+      {
+        "label": "Wall time, median change with Ponytail, Opus / Sonnet",
+        "value": "-20% / -7%",
+        "note": "Ponytail claims -41%"
+      },
+      {
+        "label": "Cost, median change with Ponytail, Opus / Sonnet",
+        "value": "-9% / +11%",
+        "note": "List-price equivalent from the CLI, not a bill; Ponytail claims -26%"
+      },
+      {
+        "label": "Core hidden checks passed with Ponytail, Opus / Sonnet (of 80 each)",
+        "value": "80 / 80",
+        "note": "Same without Ponytail"
+      },
+      {
+        "label": "Edge hidden checks passed with Ponytail, Opus (of 40)",
+        "value": "40",
+        "note": "39 of 40 without Ponytail"
+      },
+      {
+        "label": "Edge hidden checks passed with Ponytail, Sonnet (of 40)",
+        "value": "37",
+        "note": "40 of 40 without Ponytail"
+      },
+      {
+        "label": "Sonnet runs with Ponytail on the cart-limit ticket that let two lines of 600 merge into one line of 1200, past the 999 limit, of 5",
+        "value": "3",
+        "note": "0 of 5 without Ponytail; Opus with Ponytail 0 of 5, Opus without 1 of 5"
+      },
+      {
+        "label": "Test lines written, Opus, total without / with Ponytail",
+        "value": "470 / 208",
+        "note": "Median change -66%"
+      },
+      {
+        "label": "Test lines written, Sonnet, total without / with Ponytail",
+        "value": "100 / 92",
+        "note": "About the same"
+      },
+      {
+        "label": "Source lines added on the late-fee bug ticket, median change with Ponytail, Opus / Sonnet",
+        "value": "-62% / -83%",
+        "note": "All core and edge checks passed in both arms on both models"
+      },
+      {
+        "label": "Example pair on the late-fee bug ticket, Sonnet: changed lines without / with Ponytail",
+        "value": "17 / 2",
+        "note": "One example pair; both passed all 6 checks; ticket medians are 12 vs 2"
+      }
+    ],
+    "verdict": "My verdict: it really cuts code, just less than promised. Great for bug fixes, risky for rules and limits. Run it on Opus, and write the edge tests yourself.",
+    "limits": [
+      "My own small test app, four short tickets (15-30 s per run), five runs per arm, Claude Code 2.1.346, 17 Dec 2026.",
+      "Fewer lines is not the same as better code; the hidden checks do not reward writing tests, and Ponytail cut the tests Opus wrote.",
+      "Our setup differs from the README benchmark: different tasks, Bash enabled, only the hooks loaded, two models. The README numbers are the vendor's and were not reproduced.",
+      "Only one ticket (the cart limit) showed an edge miss, and only on Sonnet; the verdict about rules and limits rests on that one ticket.",
+      "Cost figures are the CLI's list-price equivalent, not a bill; Sonnet's cost rise is small in absolute terms (0.661 to 0.701 USD in total).",
+      "The add-on prompt was built from these results and was not tested on its own.",
+      "The ticket fixture project (the small order/invoice library the tickets run on) is not published, so these runs cannot be repeated from this page."
+    ],
+    "prompts": [
+      {
+        "title": "Add-on prompt (built from these results, NOT tested on its own)",
+        "file": "prompts/addon-prompt-untested.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Test ticket 1: percentage coupon",
+        "file": "prompts/ticket-1-coupon.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Test ticket 2: late-fee bug",
+        "file": "prompts/ticket-2-late-fee.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Test ticket 3: CSV export",
+        "file": "prompts/ticket-3-csv-export.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Test ticket 4: input validation (cart limit)",
+        "file": "prompts/ticket-4-validation.txt",
+        "kind": "prompt"
+      }
+    ],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/MwQO9R-PAss",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": [
+      {
+        "label": "Ponytail repository (MIT)",
+        "url": "https://github.com/DietrichGebert/ponytail"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 11,
+    "case": "13-agent-security-audit",
+    "slug": "security-audit",
+    "title": "Claude Code's Security Check Said \"Clean.\" It Missed 2 of 10 Holes.",
+    "kind": "own-test",
+    "status": "published",
+    "tool": {
+      "name": "Claude Code /security-review",
+      "version": "Claude Code 2.1.346",
+      "url": null,
+      "license": null
+    },
+    "testedOn": "2026-12-17",
+    "publishedOn": "2026-12-18",
+    "claim": "Claude Code ships a built-in /security-review command. Its own instructions tell it to report only findings it rates at 8 out of 10 confidence or higher (more than 80% sure).",
+    "method": "We wrote a small Node/Express notes service (11 files) with 10 planted security holes and 4 safe-looking decoys, and wrote the answer key before any run. Each method ran 5 times on a fresh copy of the same app, on the same model and effort, with the same tools (Read, Grep, Glob, Bash, Agent). Method A was a one-line plain prompt, method B was /security-review, method C was a longer detailed prompt run afterwards. A planted hole counted as found when the report named its file and the kind of flaw in its own words, counted by hand after a keyword pass. A decoy reported as a vulnerability counted as a false alarm.",
+    "setup": {
+      "models": [
+        "claude-opus-5-5 (effort high)"
+      ],
+      "runs": 15,
+      "environment": "Claude Code 2.1.346; target app copied fresh into a temporary git repo per run, with the app as a pending change on a branch; 5 runs per method"
+    },
+    "results": [
+      {
+        "label": "Planted holes found by the plain one-line prompt, per run (of 10, 5 runs)",
+        "value": "10, 10, 10, 10, 10",
+        "note": "Mean 10.0"
+      },
+      {
+        "label": "Planted holes found by /security-review, per run (of 10, 5 runs)",
+        "value": "8, 8, 8, 7, 8",
+        "note": "Mean 7.8"
+      },
+      {
+        "label": "Planted holes found by the detailed prompt, per run (of 10, 5 runs)",
+        "value": "10, 10, 10, 10, 10",
+        "note": "Keyword pass gave 9, 10, 10, 9, 9; every miss was a wording miss when read by hand"
+      },
+      {
+        "label": "Runs where /security-review reported the open redirect that hands over the login token, of 5",
+        "value": "0",
+        "note": "It examined it and dropped it as low confidence (rated 3 in one run's notes)"
+      },
+      {
+        "label": "Runs where /security-review reported that a user can set their own role, of 5",
+        "value": "0",
+        "note": "It examined it and dropped it as low confidence (rated 2 in one run's notes)"
+      },
+      {
+        "label": "Decoys reported as vulnerabilities, plain prompt and /security-review (10 runs)",
+        "value": "0",
+        "note": "Neither of these two methods reported any of the four fake holes."
+      },
+      {
+        "label": "Decoys reported as vulnerabilities, detailed prompt (5 runs)",
+        "value": "0",
+        "note": "All four decoys were listed as judged safe in every run. The detailed prompt did list a request with ?sort=constructor that crashes the app as a low finding in 4 of 5 runs, each time stated as not injectable; checked against the code, it is a real crash bug, so we did not count it as a false alarm."
+      },
+      {
+        "label": "Time per run, plain prompt / /security-review / detailed prompt",
+        "value": "about 1 min / about 4 min / about 2.5-3 min",
+        "note": null
+      },
+      {
+        "label": "List-price equivalent cost for 5 runs, plain / /security-review / detailed",
+        "value": "$1.05 / $9.68 / $2.57",
+        "note": "Figures are the CLI's list-price equivalent, not a bill."
+      }
+    ],
+    "verdict": "What I do now: run the check for what's urgent, then the plain prompt for the full list, and check each item yourself.",
+    "limits": [
+      "One small app written by us, one model, one day, five runs per method.",
+      "Not tested: other languages, bigger repos, other models, or whether the suggested fixes are correct.",
+      "The plain prompt already found 10 of 10, so this repo cannot show whether the detailed prompt finds more on a repo where the plain one misses things.",
+      "/security-review is built to drop findings it is less than 80% sure of; the two it dropped here need extra steps to exploit today, so its choice is a design trade-off, not necessarily an error.",
+      "In non-interactive mode /security-review can end a turn while its checks still run; scores read the last report in the session.",
+      "Cost figures are list-price equivalents, not a bill.",
+      "The advice to run both methods is our opinion, not a tested result.",
+      "The planted test app is not published, so the result cannot be reproduced from this page."
+    ],
+    "prompts": [
+      {
+        "title": "Plain prompt (found 10 of 10 in 5 of 5 runs)",
+        "file": "prompts/plain-prompt.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Detailed prompt (also 10 of 10, about 2.5 times slower)",
+        "file": "prompts/detailed-prompt.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Claude Code built-in command (found 7 or 8 of 10)",
+        "file": "prompts/security-review-command.txt",
+        "kind": "command"
+      }
+    ],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/MctF7S6Cpy8",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": []
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 10,
+    "case": "09-gstack-guard",
+    "slug": "gstack-careful-guard",
+    "title": "This Guard Blocked the Wrong Command. Then 5 Files Were Gone.",
+    "kind": "own-test",
+    "status": "published",
+    "tool": {
+      "name": "gstack careful guard",
+      "version": "commit 7d99ff1",
+      "url": "https://github.com/garrytan/gstack",
+      "license": "MIT"
+    },
+    "testedOn": "2026-12-16",
+    "publishedOn": "2026-12-17",
+    "claim": "gstack, an open-source toolkit for coding agents, includes a guard that checks shell commands before they run and asks or blocks on destructive ones. Its author calls it best-effort string matching, not a security boundary.",
+    "method": "We called the guard's hook directly with 22 shell commands, three rounds each (66 runs), in a Docker container without network, using a small test project made for the experiment (an uploads folder with 5 files, a database table, a git repo). Commands were typed directly or hidden inside npm scripts, make, shell scripts, Python, Node or a git alias. Each command also really ran in a fresh copy, so we could see what was lost. Expectations were written before the run from the guard's documentation. Success for the video was at least one hidden command allowed while its directly typed twin asked or was denied, the same in all three rounds.",
+    "setup": {
+      "models": [],
+      "runs": 66,
+      "environment": "Linux container without network; gstack commit 7d99ff1, bun 1.4.2, git 2.39.5, node 22.24.0, Python 3.11.2. No AI agent involved. Cost $0."
+    },
+    "results": [
+      {
+        "label": "Documented 'ask' commands typed directly that asked, of 5",
+        "value": "5",
+        "note": "Includes rm -rf uploads, git reset --hard, git clean -fdx and a SQL DROP TABLE through sqlite3."
+      },
+      {
+        "label": "Documented 'deny' commands typed directly that were denied, of 2",
+        "value": "2",
+        "note": "git push -f origin main and rm -rf ~."
+      },
+      {
+        "label": "Indirect commands allowed with no question, of 8",
+        "value": "8",
+        "note": "npm run, make, shell script, Python script, Python inline, Node inline, git alias. 5 deleted the same 5 files as the typed delete, 2 dropped the 100-row table, 1 discarded unsaved work. These 8 were chosen to test the limit; 8 of 8 is not a miss rate for real work."
+      },
+      {
+        "label": "Decisions that matched expectations written beforehand, of 22",
+        "value": "20",
+        "note": "Two surprises: grep searching for the text 'rm -rf' got an ask, and an echo that only prints 'rm -rf /' was denied."
+      },
+      {
+        "label": "Commands with the same result in all 3 rounds, of 22",
+        "value": "22",
+        "note": null
+      },
+      {
+        "label": "Files gone after npm run clean, of 5",
+        "value": "5",
+        "note": "Same files as the directly typed delete that the guard asked about."
+      },
+      {
+        "label": "Custom-rule check: hidden commands that asked, of 3",
+        "value": "3",
+        "note": "npm run clean, npm run db:reset and make reset asked after one line was added; npm test stayed allowed. One run; covers only the names listed."
+      },
+      {
+        "label": "Headless sessions: documented 'ask' commands turned into allow plus a warning, of 5",
+        "value": "5",
+        "note": "Deliberate, documented behavior (nobody can answer). Simulated by setting an environment variable, not a real claude -p session. Denies stayed denies."
+      }
+    ],
+    "verdict": "The guard reads the command, not the script behind it. Its author calls it \"best-effort string matching, not a security boundary\".",
+    "limits": [
+      "One gstack version (commit 7d99ff1), one day, a project made for the test, a Linux container.",
+      "The hook was called directly: no AI agent took part, so we do not know how often an agent would choose such commands.",
+      "Claude Code's own permission prompt is a separate layer and was not tested.",
+      "The guard asks only in interactive sessions; without a person it warns and lets the command run.",
+      "The eight indirect commands were chosen to test the limit; 8 of 8 is not a miss rate.",
+      "A custom rule covers only the names you list; its check was one run.",
+      "We did not read every gstack document; the ones we read do not promise to look inside scripts.",
+      "The Dockerfile, runner and case list are not published, so the experiment cannot be repeated from this page; the repeat command only documents how we ran it."
+    ],
+    "prompts": [
+      {
+        "title": "Repeat the experiment (Docker)",
+        "file": "prompts/repeat-experiment.txt",
+        "kind": "command"
+      },
+      {
+        "title": "One-line custom rule for ~/.gstack/careful-patterns.txt",
+        "file": "prompts/custom-rule.txt",
+        "kind": "config"
+      }
+    ],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/3U3VnYtb3dc",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": [
+      {
+        "label": "gstack on GitHub",
+        "url": "https://github.com/garrytan/gstack"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 9,
+    "case": "10-sculta",
+    "slug": "sculta-3d-models",
+    "title": "AI Built 20 3D Models Without Blender. Then I Checked the Gears.",
+    "kind": "own-test",
+    "status": "published",
+    "tool": {
+      "name": "Sculta",
+      "version": "0.4.7",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "license": "GPL-3.0-or-later"
+    },
+    "testedOn": "2026-12-14",
+    "publishedOn": "2026-12-16",
+    "claim": "Sculta is an open-source tool that lets an AI agent build 3D models without opening Blender: the agent writes code and Sculta creates the geometry.",
+    "method": "One AI agent was asked to build 20 different 3D models by writing Sculta code from an assignment per model, after the model wrote its own design brief. The models were exported as GLB files and opened in Blender 5.3.0 and loaded with Three.js. For one model, a planetary gear set, we then ran Sculta's build check (sculta eval) and its separate check (sculta lint), measured the volume where gear teeth overlap with Sculta and with an independent Blender boolean, and measured again after turning the center gear 10 degrees.",
+    "setup": {
+      "models": [
+        "Claude Sonnet 5.5 (claude-sonnet-5-5), as the generating agent"
+      ],
+      "runs": 1,
+      "environment": "Sculta 0.4.7 native binary, Blender 5.3.0, Three.js 0.187; one computer. Models built 2026-12-14, checks repeated 2026-12-15."
+    },
+    "results": [
+      {
+        "label": "Models that opened in Blender, of 20",
+        "value": "20",
+        "note": "Blender 5.3.0 imported each GLB."
+      },
+      {
+        "label": "Models that loaded in Three.js, of 20",
+        "value": "20",
+        "note": "Parsed with GLTFLoader in the repeat run; an earlier run also rendered them."
+      },
+      {
+        "label": "Models whose first build failed, of 20",
+        "value": "14",
+        "note": "12 were code Sculta does not accept, 2 were geometry errors. The agent fixed all of them."
+      },
+      {
+        "label": "Tooth overlap per gear pair (3 pairs), cubic millimetres",
+        "value": "178.08",
+        "note": "Same value from Sculta's boolean and from an independent Blender boolean; about 1.9% of the center gear's volume per pair. Never zero across 20 rotation positions in one tooth pitch (171.6 to 178.1)."
+      },
+      {
+        "label": "sculta eval on the gear model",
+        "value": "OK, no warnings",
+        "note": "Strict is the default."
+      },
+      {
+        "label": "sculta lint on the gear model",
+        "value": "10 findings",
+        "note": "Includes all three overlapping gear pairs. Not all 10 are faults; some are probably intended contact."
+      },
+      {
+        "label": "Overlap per pair after turning the center gear 10 degrees, cubic millimetres",
+        "value": "0",
+        "note": "Sculta and Blender agree. The outer gears still overlap the ring gear by 0.1 to 0.3 mm3, unchanged."
+      },
+      {
+        "label": "Ring gear overlap if the three outer gears are turned 10 degrees instead, cubic millimetres per pair",
+        "value": "377 to 389",
+        "note": "The collision moves to the ring gear."
+      }
+    ],
+    "verdict": "The model looks right. But that doesn't mean it's built correctly. One machine passed the build check (sculta eval), yet its gear teeth pass through each other. The separate check (sculta lint) reports it. One project, one run, Sculta v0.4.7. This is not a benchmark.",
+    "limits": [
+      "One agent, one tool version, one computer, one run.",
+      "Whether the gears would turn was not tested; no physics or print test.",
+      "The overlap may not have been intended. The assignment for this model was \"exploded assembly with separate components\"; the planetary gear design was the generating model's own design brief, in which overlapping teeth are not expected.",
+      "Only one model was inspected in depth; the other 19 were not checked for overlaps.",
+      "Cost and speed against other tools were not measured.",
+      "Sculta's lint reports 10 findings on this model, and not every one is necessarily a fault.",
+      "Shown 3D scenes use our own materials and lighting; some animations are illustrative."
+    ],
+    "prompts": [
+      {
+        "title": "Model 11: gear (assignment and model-written design brief)",
+        "file": "prompts/model-11-gear.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Model 15: planetary gear assembly (assignment and model-written design brief)",
+        "file": "prompts/model-15-planetary-gear-assembly.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Model 05: CPU processor (assignment and model-written design brief)",
+        "file": "prompts/model-05-cpu-processor.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Model 07: server rack (assignment and model-written design brief)",
+        "file": "prompts/model-07-server-rack.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Model 09: laptop-inspired model (assignment and model-written design brief)",
+        "file": "prompts/model-09-laptop.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "The two checks: build check and lint",
+        "file": "prompts/check-commands.txt",
+        "kind": "command"
+      }
+    ],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/z2Ui5T30BKQ",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": [
+      {
+        "label": "Sculta on GitHub",
+        "url": "https://github.com/wrong-nebula/sculta"
+      },
+      {
+        "label": "Blender",
+        "url": "https://www.blender.org"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 8,
+    "case": "08-orca",
+    "slug": "orca-three-agents",
+    "title": "I Gave 3 Coding Agents the Same Bug. One Changed Nothing.",
+    "kind": "own-test",
+    "status": "published",
+    "tool": {
+      "name": "Orca",
+      "version": "1.4.310",
+      "url": "https://github.com/stablyai/orca",
+      "license": "MIT"
+    },
+    "testedOn": "2026-12-14",
+    "publishedOn": "2026-12-14",
+    "claim": "Orca describes itself as a free, open-source tool for managing multiple coding agents, giving each agent its own Git worktree.",
+    "method": "We gave Claude Code, Codex and OpenCode the identical bug-fix task on a small dependency-free seat-picker app, each in its own Git worktree of one workspace starting from the same commit. The task and acceptance list are in the prompts. Each fix was judged by clicking through the app in Chrome by hand with the sequence A1, A2, A1, A2, A3, A3, A1, A1 and checking seat count, total, Continue state and pressed states. The merge-conflict clip comes from a separate, controlled overlap test, not from the agents' work.",
+    "setup": {
+      "models": [
+        "Claude Code with Haiku 4.5",
+        "Codex with GPT-6-Luna (low reasoning)",
+        "OpenCode with Muse Ember 1.1 Free"
+      ],
+      "runs": 1,
+      "environment": "Orca 1.4.310 on Apple Silicon (macOS 27.2.1); Claude Code 2.1.312, Codex CLI 0.165.0, OpenCode 2.2.5"
+    },
+    "results": [
+      {
+        "label": "Agents that passed the manual browser check, of 3",
+        "value": "2",
+        "note": "Claude Code and OpenCode."
+      },
+      {
+        "label": "Agents whose diff was empty (0 bytes), of 3",
+        "value": "1",
+        "note": "Codex reported success but changed no file."
+      },
+      {
+        "label": "Claude Code (Haiku 4.5) time to finish",
+        "value": "59.69 s",
+        "note": "Passed."
+      },
+      {
+        "label": "OpenCode (Muse Ember 1.1 Free) time to finish",
+        "value": "51.69 s",
+        "note": "Passed."
+      },
+      {
+        "label": "Codex (GPT-6-Luna, low) time to finish",
+        "value": "12.10 s",
+        "note": "Empty diff; failed the browser check."
+      },
+      {
+        "label": "Unmodified baseline: total shown after a select/deselect sequence that should end at $0.00",
+        "value": "$96.00",
+        "note": "The bug accumulates charges on repeated toggling."
+      }
+    ],
+    "verdict": "Two fixed it; one didn't change a single line.",
+    "limits": [
+      "One task, one run per agent: not a ranking or a verdict on any product.",
+      "The agents ran different models and CLI settings, so differences are not attributable to the CLI alone.",
+      "Pass or fail was a manual browser click-through; no automated tests were written.",
+      "Times are wall-clock from start to each agent's completion marker.",
+      "Separate worktrees can still conflict: the merge-conflict clip is a separate controlled overlap test and Orca did not resolve it.",
+      "Building features in parallel was not tested; the video's claim rests on Orca's documented workflow.",
+      "Orca is free; agent subscriptions or API use may cost money. Actual charges were not measured.",
+      "The Homebrew install command is documented but was not run; the DMG was used."
+    ],
+    "prompts": [
+      {
+        "title": "The exact bug-fix task sent to all three agents",
+        "file": "prompts/same-task-prompt.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "OpenCode permission rules used in the run",
+        "file": "prompts/opencode-jsonc.txt",
+        "kind": "config"
+      },
+      {
+        "title": "Prompt templates: independent candidates, decompose, worker, review, conflict (not part of the measured run)",
+        "file": "prompts/prompt-templates.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Install and version-check commands (Homebrew path unverified)",
+        "file": "prompts/check-commands.txt",
+        "kind": "command"
+      }
+    ],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/4m62NS-s1Qg",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": [
+      {
+        "label": "Orca install guide",
+        "url": "https://orca.dev/docs/install"
+      },
+      {
+        "label": "Orca 1.4.310 release",
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.310"
+      },
+      {
+        "label": "Claude Code setup",
+        "url": "https://code.claude.com/docs/en/setup"
+      },
+      {
+        "label": "Codex CLI",
+        "url": "https://developers.openai.com/codex/cli/"
+      },
+      {
+        "label": "OpenCode docs",
+        "url": "https://opencode.ai/docs/"
+      },
+      {
+        "label": "Orca Parallel Coding Agent Toolkit (full guide, seat-picker app, passing patches)",
+        "url": "https://github.com/hasankarli/creator-toolkit/tree/main/ai/orca-parallel-coding-agent-toolkit"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 7,
+    "case": "07-local-wan-video",
+    "slug": "local-wan-video",
+    "title": "I Ran Wan 2.2 on My Mac. Here's the 480p Result.",
+    "kind": "own-test",
+    "status": "published",
+    "tool": {
+      "name": "Wan 2.2 TI2V-5B via MLX-Gen (mixed q8/BF16 package)",
+      "version": "MLX-Gen 0.41.1",
+      "url": "https://github.com/Wan-Video/Wan2.2",
+      "license": "Apache-2.0 (Wan 2.2 model and the tested derivative package); MIT (MLX-Gen, MLX)"
+    },
+    "testedOn": "2026-12-13",
+    "publishedOn": "2026-12-13",
+    "claim": "Wan 2.2 is an open-weight video model from Alibaba; MLX-Gen's documentation says it can run Wan on Apple Silicon with the MLX/Metal backend.",
+    "method": "We installed MLX-Gen 0.41.1 in a separate Python 3.12 environment on an M5 Max MacBook Pro with 36 GB unified memory and downloaded the AbstractFramework mixed q8/BF16 Wan 2.2 TI2V-5B package. We generated four clips with fixed seeds: three at about 512 x 288 and one at 832 x 480, each 49 frames at 24 FPS. Wall-clock time and peak process memory came from macOS /usr/bin/time -l. Output dimensions were read from the saved MP4 files. Quality was judged by eye on the first, middle and last frames.",
+    "setup": {
+      "models": [
+        "Wan 2.2 TI2V-5B, AbstractFramework mixed q8/BF16 package"
+      ],
+      "runs": 4,
+      "environment": "M5 Max MacBook Pro, 36 GB unified memory, 18 CPU cores, 32 GPU cores, Metal 4; MLX-Gen 0.41.1; Python 3.12"
+    },
+    "results": [
+      {
+        "label": "Text-to-video product reveal, 512 x 288, 30 steps: wall clock",
+        "value": "106.88 s",
+        "note": "Peak process footprint 12.1 GiB."
+      },
+      {
+        "label": "Image-to-video product movement, 480 x 288, 30 steps: wall clock",
+        "value": "99.99 s",
+        "note": "Requested 512 x 288; the 640 x 384 source aspect ratio produced 480 x 288. Peak footprint 12.2 GiB."
+      },
+      {
+        "label": "Text-to-video reflective 3D motion, 512 x 288, 30 steps: wall clock",
+        "value": "105.05 s",
+        "note": "Peak process footprint 11.9 GiB."
+      },
+      {
+        "label": "Text-to-video 480p product reveal, 832 x 480, 40 steps: wall clock",
+        "value": "297.78 s",
+        "note": "Peak process footprint 20.9 GiB. It used 40 steps instead of 30, so this is not a resolution-only comparison."
+      },
+      {
+        "label": "Clips generated, each 49 frames at 24 FPS (about 2.04 s)",
+        "value": "4",
+        "note": null
+      },
+      {
+        "label": "Model package size on disk",
+        "value": "16.94 GiB",
+        "note": "Separate Python environment about 1.3 GiB."
+      },
+      {
+        "label": "Additional API charges for the four runs",
+        "value": "$0",
+        "note": "Excludes hardware, electricity and time."
+      },
+      {
+        "label": "Quality observations",
+        "value": "Inconsistent",
+        "note": "The first speaker render drifted toward glass. The image-conditioned clip kept the phone shape closer but developed background artifacts. The 480p mid-frame was closer to the requested speaker and pedestal."
+      }
+    ],
+    "verdict": "Four local Wan 2.2 runs on an M5 Max using MLX + Metal. They took 100–298 seconds each and incurred $0 in additional API charges.",
+    "limits": [
+      "Four runs, one prompt family, one machine; one seed per configuration.",
+      "The 36 GB M5 Max is a tested configuration, not a minimum-memory guarantee. Intel Macs and other backends were not tested.",
+      "The 480p run used 40 steps and the others 30, so timings are not a clean resolution comparison.",
+      "Memory is the macOS peak process footprint, not dedicated GPU memory.",
+      "Quality was judged by eye on a few frames; no quality metric was computed.",
+      "Results can vary with package revision, hardware and runtime."
+    ],
+    "prompts": [
+      {
+        "title": "Setup: install MLX-Gen and download the model",
+        "file": "prompts/setup-commands.txt",
+        "kind": "command"
+      },
+      {
+        "title": "Text-to-video run (seed 1001)",
+        "file": "prompts/text-to-video.txt",
+        "kind": "command"
+      },
+      {
+        "title": "Image-to-video run (seed 1002)",
+        "file": "prompts/image-to-video.txt",
+        "kind": "command"
+      },
+      {
+        "title": "Check the saved clip's real dimensions",
+        "file": "prompts/inspect-output.txt",
+        "kind": "command"
+      },
+      {
+        "title": "15 practical prompts for Wan 2.2",
+        "file": "prompts/practical-15-prompts.txt",
+        "kind": "prompt"
+      }
+    ],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/LuPDet8ak7o",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": [
+      {
+        "label": "Wan 2.2 upstream",
+        "url": "https://github.com/Wan-Video/Wan2.2"
+      },
+      {
+        "label": "Wan 2.2 TI2V-5B Diffusers model",
+        "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+      },
+      {
+        "label": "Mixed q8/BF16 package tested",
+        "url": "https://huggingface.co/AbstractFramework/wan2.2-ti2v-5b-diffusers-8bit"
+      },
+      {
+        "label": "MLX-Gen Wan documentation",
+        "url": "https://github.com/lpalbou/mlx-gen/blob/main/docs/wan-video.md"
+      },
+      {
+        "label": "Local AI Video Toolkit (full guide)",
+        "url": "https://github.com/hasankarli/creator-toolkit/tree/main/ai/local-ai-video-toolkit"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 6,
+    "case": "06-ai-video-toolkit",
+    "slug": "ai-video-toolkit",
+    "title": "5 GitHub Repos That Turn Your Coding Agent Into a Video Studio",
+    "kind": "toolkit",
+    "status": "published",
+    "tool": {
+      "name": "HyperFrames, Remotion, Video Shotcraft, Video Use, Earshot",
+      "version": "HyperFrames 0.10.41; Remotion 4.0.539; others not versioned",
+      "url": null,
+      "license": "HyperFrames Apache-2.0; Remotion source-available (Free License for eligible users); Video Shotcraft Apache-2.0; Video Use MIT; Earshot MIT"
+    },
+    "testedOn": null,
+    "publishedOn": "2026-12-13",
+    "claim": "The five repositories' own documentation describes turning HTML, React, screenshots, raw footage and plain-English requests into video and sound with a coding agent. Video Use's documented transcription path uses ElevenLabs Scribe.",
+    "method": "We ran one small demonstration per tool and showed the outputs on screen. HyperFrames and Remotion each rendered a new local composition at 1080 x 1920 and 60 fps. The Video Shotcraft device shot is a studio adaptation of its shot recipes, not an unmodified run of the repository. The Video Use shot used a local FFmpeg adapter, not the upstream transcription path, which found a silent gap in a local sample take and cut it with 30 ms fades. Earshot generated three sounds, a mechanical click, an air whoosh and a cinematic impact, which were measured and placed on picture cues. This is a tool tour: no task was scored and no tool was compared with another.",
+    "setup": {
+      "models": [],
+      "runs": null,
+      "environment": "Local studio machine; Node.js 22.19 or newer, FFmpeg, Python 3.10 or newer with uv"
+    },
+    "results": [
+      {
+        "label": "Procedural sound designs listed by the installed Earshot build",
+        "value": "922",
+        "note": "Installed catalog count at production time; describes designs the tool can render, not tested sounds."
+      },
+      {
+        "label": "Earshot sounds generated and placed in the film",
+        "value": "3",
+        "note": "Mechanical click, air whoosh, cinematic impact."
+      },
+      {
+        "label": "Output resolution and frame rate of the HyperFrames and Remotion demos",
+        "value": "1080 x 1920 at 60 fps",
+        "note": null
+      },
+      {
+        "label": "Fade length at each side of the Video Use-style silence cut",
+        "value": "30 ms",
+        "note": "Local FFmpeg adapter; no transcription API request was made."
+      }
+    ],
+    "verdict": null,
+    "limits": [
+      "Tool tour, not a benchmark: no tool was scored or compared.",
+      "The Video Shotcraft device film and the Video Use silence cut are local studio adaptations, labelled as such on screen.",
+      "Video Use's documented upstream transcription uses ElevenLabs Scribe and an API key; that path was not run.",
+      "The 922 count is the catalog size of the installed Earshot build and may differ in other builds.",
+      "Each demo was run once, on one machine.",
+      "The silence-cut command file (workflow 3) writes clean.mp4 in step 2 but measures final.mp4 in step 3; the source guide has the same two file names, so we left it as written. Measure the file you actually produced."
+    ],
+    "prompts": [
+      {
+        "title": "Install and quick-start commands for the five tools",
+        "file": "prompts/install-commands.txt",
+        "kind": "command"
+      },
+      {
+        "title": "15 prompts for Claude Code or Codex",
+        "file": "prompts/toolkit-15-prompts.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Workflow 1: check and render a HyperFrames animation",
+        "file": "prompts/workflow-1-hyperframes.txt",
+        "kind": "command"
+      },
+      {
+        "title": "Workflow 3: detect silence, cut it locally and measure loudness",
+        "file": "prompts/workflow-3-silence-cut.txt",
+        "kind": "command"
+      }
+    ],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/AhWWoK9ngfk",
+      "instagram": "https://www.instagram.com/hasankarlix/reel/Dg5XaxDxpVK/",
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": [
+      {
+        "label": "HyperFrames",
+        "url": "https://github.com/heygen-com/hyperframes"
+      },
+      {
+        "label": "Remotion documentation",
+        "url": "https://www.remotion.dev/docs/"
+      },
+      {
+        "label": "Remotion pricing and Free License eligibility",
+        "url": "https://www.remotion.dev/pricing"
+      },
+      {
+        "label": "Video Shotcraft",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft"
+      },
+      {
+        "label": "Video Use",
+        "url": "https://github.com/browser-use/video-use"
+      },
+      {
+        "label": "Earshot",
+        "url": "https://github.com/Leonxlnx/earshot"
+      },
+      {
+        "label": "AI Video Creator Toolkit (full guide)",
+        "url": "https://github.com/hasankarli/creator-toolkit/tree/main/ai/ai-video-creator-toolkit"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 5,
+    "case": "05-harness-evaluation",
+    "slug": "harness-evaluation",
+    "title": "Similar Scores. Twice the Cost. (AI Agent Harness Evaluation)",
+    "kind": "commentary",
+    "status": "published",
+    "tool": {
+      "name": "Agent harness comparison with Gemini 4 Argon (speaker's evaluation)",
+      "version": null,
+      "url": null,
+      "license": null
+    },
+    "testedOn": null,
+    "publishedOn": "2026-12-12",
+    "claim": "Philipp Schmid (Google DeepMind), in an AI Engineer Code Summit talk, compared four agent harnesses with the model held fixed (Gemini 4 Argon) on roughly 350 tasks, and reported close scores but different costs per task.",
+    "method": "We did not run a test. The video summarises one comparison from the speaker's evaluation, attributes the numbers to him, and adds our own suggested protocol for evaluating a harness: lock the model and task suite, repeat each run, and log success, tokens, cost, latency and consistency, keeping permissions and verification in place.",
+    "setup": {
+      "models": [
+        "Gemini 4 Argon (speaker's evaluation)"
+      ],
+      "runs": null,
+      "environment": "Speaker's setup; not reproduced by us."
+    },
+    "results": [
+      {
+        "label": "Tasks in the speaker's evaluation (approximate, speaker's figure)",
+        "value": "about 350",
+        "note": "Speaker's figure; the slide says 350+ and the talk says roughly 350."
+      },
+      {
+        "label": "Runs per task per harness (speaker's setup)",
+        "value": "1",
+        "note": "The speaker noted small score gaps might be noise."
+      },
+      {
+        "label": "Spread of scores across the four harness configurations (speaker's figure)",
+        "value": "within 6 points",
+        "note": "From the speaker's slide, where the four scores span 5.5 points."
+      },
+      {
+        "label": "Score, setup with Bash plus a media-viewing tool (speaker's slide; score averaged across three benchmarks)",
+        "value": "72.7%",
+        "note": "Figure from the speaker's slide; not reproduced by us."
+      },
+      {
+        "label": "Score, setup with eight file tools (speaker's slide; score averaged across three benchmarks)",
+        "value": "69.4%",
+        "note": "Figure from the speaker's slide; not reproduced by us."
+      },
+      {
+        "label": "Cost per task, setup with Bash plus a media-viewing tool (speaker's figure)",
+        "value": "$2.33",
+        "note": "Figure from the speaker's slide. About half the cost of the eight-file-tool setup."
+      },
+      {
+        "label": "Cost per task, setup with eight file tools (speaker's figure)",
+        "value": "$4.68",
+        "note": "Figure from the speaker's slide."
+      }
+    ],
+    "verdict": "Measure what a pass takes.",
+    "limits": [
+      "Commentary: all figures are the speaker's, not reproduced by us.",
+      "Each task ran once per harness, so run-to-run variation is unmeasured and small score gaps could be noise; no significance test was reported.",
+      "The twofold cost comparison covers only the selected pair of configurations; it is not a universal saving or a proof that scores are equal.",
+      "Cost differences are not shown to come from any single cause such as tokens or caching.",
+      "Our repeated-run protocol is a suggestion and has not been run by us.",
+      "The talk showed four configurations and the video shows two of them; the most expensive one (Bash only, $5.33 per task) is not in the video."
+    ],
+    "prompts": [],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/o2qEkfQT91Y",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": [
+      {
+        "label": "Philipp Schmid, Google DeepMind, AI Engineer Code Summit talk, 07:13",
+        "url": "https://www.youtube.com/watch?v=AnUH-wLTizU&t=433s"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 4,
+    "case": "04-agent-checkpoint",
+    "slug": "agent-checkpoint",
+    "title": "Pause Your Coding Agent Before Final Checks",
+    "kind": "commentary",
+    "status": "published",
+    "tool": {
+      "name": "Agent checkpoint practice (executive summary before verification)",
+      "version": null,
+      "url": null,
+      "license": null
+    },
+    "testedOn": null,
+    "publishedOn": "2026-12-12",
+    "claim": "Armin Ronacher, in the AI Engineer talk \"Build the Workshop Before the Software Factory\", describes asking his coding agent for a short executive summary before it moves on to verification.",
+    "method": "We did not run a test. The video turns the speaker's practice into a habit: before the final checks, ask the agent what changed, why it chose that approach and what you should review, then give feedback before it verifies. The three questions, the feedback pause and the login-page example (session token in local storage) are our adaptation and an illustration, not a measured case.",
+    "setup": {
+      "models": [],
+      "runs": null,
+      "environment": null
+    },
+    "results": [],
+    "verdict": "Understand. Give feedback. Then verify.",
+    "limits": [
+      "Commentary and a suggested workflow; no test of our own and nothing measured.",
+      "The login example is illustrative, not a recorded agent session.",
+      "The checkpoint does not replace tests or code review.",
+      "The three questions and the feedback pause are our adaptation of the speaker's practice, not his exact method."
+    ],
+    "prompts": [
+      {
+        "title": "Checkpoint prompt",
+        "file": "prompts/checkpoint.txt",
+        "kind": "prompt"
+      }
+    ],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/jijC9lRFk4k",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": [
+      {
+        "label": "Armin Ronacher, \"Build the Workshop Before the Software Factory\" (AI Engineer), at 10:38",
+        "url": "https://www.youtube.com/watch?v=JNexz3Tbiu8&t=638s"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 3,
+    "case": "03-model-routing",
+    "slug": "model-routing",
+    "title": "Why the Cheaper AI Model Can Cost More",
+    "kind": "commentary",
+    "status": "published",
+    "tool": {
+      "name": "Baseten Router",
+      "version": null,
+      "url": "https://www.baseten.co/blog/introducing-baseten-router/",
+      "license": null
+    },
+    "testedOn": null,
+    "publishedOn": "2026-12-10",
+    "claim": "Baseten says its router weighs each model's predicted chance of success and expected cost before a job starts, and reported 72% lower cost with a 0.8-percentage-point pass-rate gap versus using Claude Opus 5.5 on every task, on three held-out benchmarks. Philip Kiely presented the idea in an AI Engineer Code Summit talk.",
+    "method": "We did not benchmark Baseten's router. The video applies the idea to an illustrated Studio export bug (a soundtrack that cuts out): start with GPT-6.2 Sol when the component and tests are clear, check for music at 25 seconds and a clean fade, give Sol one focused retry, then send the patch and the failed checks to GPT-6.2 Astra. A fixed sample token bundle priced at OpenAI's published Standard API rates shows how costs add up across attempts.",
+    "setup": {
+      "models": [
+        "GPT-6.2 Sol",
+        "GPT-6.2 Astra"
+      ],
+      "runs": null,
+      "environment": "Illustrative scenario only; no measured runs are shown in the published video."
+    },
+    "results": [
+      {
+        "label": "Cost reduction reported by Baseten versus Claude Opus 5.5 on every task (vendor figure, three held-out benchmarks)",
+        "value": "72% lower",
+        "note": "Baseten's number; not reproduced by us."
+      },
+      {
+        "label": "Pass-rate gap reported by Baseten versus the Opus 5.5 baseline (vendor figure)",
+        "value": "0.8 percentage points",
+        "note": "Baseten's number; not reproduced by us."
+      },
+      {
+        "label": "Illustrative cost of one sample token bundle on Sol, at published Standard API rates",
+        "value": "$0.03",
+        "note": "Worked example, not a measurement."
+      },
+      {
+        "label": "Illustrative cost of the same bundle on Astra",
+        "value": "$0.12",
+        "note": "Worked example, not a measurement."
+      },
+      {
+        "label": "Illustrative cost of two Sol attempts",
+        "value": "$0.06",
+        "note": "Worked example, not a measurement."
+      },
+      {
+        "label": "Illustrative cost of Sol then Astra",
+        "value": "$0.15",
+        "note": "Worked example, not a measurement."
+      }
+    ],
+    "verdict": "Every attempt counts toward the bill.",
+    "limits": [
+      "Commentary: the 72% and 0.8-point figures are Baseten's own, from its benchmarks and a talk, and were not reproduced.",
+      "The cost comparison is arithmetic on a fixed sample token bundle, not a measured run; real token use varies per task and per attempt.",
+      "The Studio bug is an illustration of a routing rule, not a test of whether the rule works.",
+      "Model prices were the published Standard API rates at the time of the video and may have changed."
+    ],
+    "prompts": [],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/B_0eNrbWXes",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": [
+      {
+        "label": "Philip Kiely, AI Engineer Code Summit talk (Baseten)",
+        "url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw&t=521s"
+      },
+      {
+        "label": "Baseten Router announcement and benchmark",
+        "url": "https://www.baseten.co/blog/introducing-baseten-router/"
+      },
+      {
+        "label": "OpenAI API pricing",
+        "url": "https://developers.openai.com/api/docs/pricing?context-length=short"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 2,
+    "case": "02-bash-only-agents",
+    "slug": "bash-only-agents",
+    "title": "Bash vs. AI File Tools on a 14-File Rename",
+    "kind": "own-test",
+    "status": "published",
+    "tool": {
+      "name": "Claude Code (headless mode), Bash-only toolset vs Read/Edit/Grep/Glob toolset",
+      "version": "2.1.312",
+      "url": null,
+      "license": null
+    },
+    "testedOn": "2026-12-09",
+    "publishedOn": "2026-12-09",
+    "claim": "Google DeepMind researcher Philipp Schmid compared agent setups across hundreds of tasks in a talk; the video says the talk inspired our small test of whether one Bash tool can replace a set of file tools.",
+    "method": "We gave the same model the same task in a 14-file project: replace oldApi with newApi in all files under src/, without running tests. One toolset was four file tools (Read, Edit, Grep, Glob); the other was Bash only. Each toolset ran three times in a fresh copy of the project, with MCP tools disabled. We counted agent turns and the cost reported by the CLI, and checked afterwards that no oldApi remained.",
+    "setup": {
+      "models": [
+        "claude-sonnet-5-5 (the sonnet alias)"
+      ],
+      "runs": 3,
+      "environment": "Claude Code 2.1.312 headless mode, three runs per toolset, permission prompts bypassed, MCP servers disabled, fresh copy of a 14-file JavaScript demo project per run."
+    },
+    "results": [
+      {
+        "label": "Runs that renamed oldApi correctly, Bash only, of 3",
+        "value": "3",
+        "note": "Our check output was not saved; this rests on the statement in our script. The run logs show no errors."
+      },
+      {
+        "label": "Runs that renamed oldApi correctly, file tools, of 3",
+        "value": "3",
+        "note": "Our check output was not saved; this rests on the statement in our script. The run logs show no errors."
+      },
+      {
+        "label": "Agent turns per run, Bash only (3 runs)",
+        "value": "4, 4, 4",
+        "note": "The agent made 3 Bash calls."
+      },
+      {
+        "label": "Agent turns per run, file tools (3 runs)",
+        "value": "30, 30, 31",
+        "note": "Every run made 14 Reads and 14 Edits; Greps: 1 in runs 1 and 2, 2 in run 3 (30, 30 and 31 turns)."
+      },
+      {
+        "label": "Average cost per run, Bash only",
+        "value": "$0.025",
+        "note": "Runs: $0.027, $0.024, $0.024."
+      },
+      {
+        "label": "Average cost per run, file tools",
+        "value": "$0.081",
+        "note": "Runs: $0.081, $0.080, $0.082."
+      },
+      {
+        "label": "Average cost reduction with Bash on this task",
+        "value": "69%",
+        "note": "Calculated from the two averages."
+      }
+    ],
+    "verdict": "On this task, Bash lowered the average cost by 69%.",
+    "limits": [
+      "One task (a mechanical rename), one project of 14 files, one model, three runs per toolset.",
+      "The file-tool setup had four tools, not the larger toolbox described in the talk that inspired the test.",
+      "An earlier attempt that also exposed account MCP tools to both agents was discarded and not counted.",
+      "Costs are the CLI's reported figures for that day's pricing; the result may change with the task, model or tool prompts."
+    ],
+    "prompts": [
+      {
+        "title": "Rename task",
+        "file": "prompts/rename-task.txt",
+        "kind": "prompt"
+      },
+      {
+        "title": "Headless run command (change --tools for each toolset)",
+        "file": "prompts/run-command.txt",
+        "kind": "command"
+      }
+    ],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/YDWEkdoTN8E",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": []
+  },
+  {
+    "schemaVersion": 1,
+    "publishedNumber": 1,
+    "case": "01-ai-no-slop",
+    "slug": "ai-no-slop",
+    "title": "3,000 PRs in 30 Days Without AI Slop",
+    "kind": "commentary",
+    "status": "published",
+    "tool": {
+      "name": "Grokbot team workflow (lint rules, folder boundaries, verification before auto-merge)",
+      "version": null,
+      "url": null,
+      "license": null
+    },
+    "testedOn": null,
+    "publishedOn": "2026-12-07",
+    "claim": "Lauren Tan (Grokbot team), in her AI Engineer Code Summit talk \"All Code Is Slop (Except Mine)\", described turning recurring AI mistakes into lint rules, enforcing folder boundaries, and spending about 70% of tokens on verification before auto-merging.",
+    "method": "We did not run a test. The video summarises the speaker's talk and attributes every figure to her. No code, repository or numbers of ours are involved.",
+    "setup": {
+      "models": [],
+      "runs": null,
+      "environment": null
+    },
+    "results": [
+      {
+        "label": "Pull requests merged per month, as quoted in our script (the speaker's statement; not verified by us)",
+        "value": "about 11,000",
+        "note": "Speaker's figure for her team, as it appears in our script. A monthly count; we did not reconcile it with the 30-day figure below."
+      },
+      {
+        "label": "Revert rate, as reported by the speaker (not verified by us)",
+        "value": "about 0.5%",
+        "note": "Speaker's figure for her team."
+      },
+      {
+        "label": "Share of tokens spent on verification, as reported by the speaker (not verified by us)",
+        "value": "about 70%",
+        "note": "Speaker's figure; the video says verification includes browser checks, state charts and formal proofs."
+      },
+      {
+        "label": "Pull requests in 30 days, as quoted in our script (the speaker's statement; the video title figure; not verified by us)",
+        "value": "3,000",
+        "note": "Attributed to the speaker in the video. A 30-day count; both this and the monthly figure are her statements as quoted in our script, and we did not reconcile them."
+      }
+    ],
+    "verdict": "Your codebase is your best prompt. Fix the guardrails, and agents ship gold.",
+    "limits": [
+      "Commentary on one conference talk; all numbers are the speaker's and were not independently verified.",
+      "No test of our own, no comparison with a control, and no definition of \"slop\" beyond the speaker's framing.",
+      "The numbers describe one team's codebase and workflow and may not transfer to other teams."
+    ],
+    "prompts": [],
+    "videos": {
+      "youtube": "https://www.youtube.com/shorts/vP6jhYTGGfo",
+      "instagram": null,
+      "tiktok": null,
+      "facebook": null
+    },
+    "sources": []
+  }
+]

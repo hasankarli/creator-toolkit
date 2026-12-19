@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "publishedNumber": 2,
+  "case": "02-bash-only-agents",
+  "slug": "bash-only-agents",
+  "title": "Bash vs. AI File Tools on a 14-File Rename",
+  "kind": "own-test",
+  "status": "published",
+  "tool": {
+    "name": "Claude Code (headless mode), Bash-only toolset vs Read/Edit/Grep/Glob toolset",
+    "version": "2.1.312",
+    "url": null,
+    "license": null
+  },
+  "testedOn": "2026-12-09",
+  "publishedOn": "2026-12-09",
+  "claim": "Google DeepMind researcher Philipp Schmid compared agent setups across hundreds of tasks in a talk; the video says the talk inspired our small test of whether one Bash tool can replace a set of file tools.",
+  "method": "We gave the same model the same task in a 14-file project: replace oldApi with newApi in all files under src/, without running tests. One toolset was four file tools (Read, Edit, Grep, Glob); the other was Bash only. Each toolset ran three times in a fresh copy of the project, with MCP tools disabled. We counted agent turns and the cost reported by the CLI, and checked afterwards that no oldApi remained.",
+  "setup": {
+    "models": [
+      "claude-sonnet-5-5 (the sonnet alias)"
+    ],
+    "runs": 3,
+    "environment": "Claude Code 2.1.312 headless mode, three runs per toolset, permission prompts bypassed, MCP servers disabled, fresh copy of a 14-file JavaScript demo project per run."
+  },
+  "results": [
+    {
+      "label": "Runs that renamed oldApi correctly, Bash only, of 3",
+      "value": "3",
+      "note": "Our check output was not saved; this rests on the statement in our script. The run logs show no errors."
+    },
+    {
+      "label": "Runs that renamed oldApi correctly, file tools, of 3",
+      "value": "3",
+      "note": "Our check output was not saved; this rests on the statement in our script. The run logs show no errors."
+    },
+    {
+      "label": "Agent turns per run, Bash only (3 runs)",
+      "value": "4, 4, 4",
+      "note": "The agent made 3 Bash calls."
+    },
+    {
+      "label": "Agent turns per run, file tools (3 runs)",
+      "value": "30, 30, 31",
+      "note": "Every run made 14 Reads and 14 Edits; Greps: 1 in runs 1 and 2, 2 in run 3 (30, 30 and 31 turns)."
+    },
+    {
+      "label": "Average cost per run, Bash only",
+      "value": "$0.025",
+      "note": "Runs: $0.027, $0.024, $0.024."
+    },
+    {
+      "label": "Average cost per run, file tools",
+      "value": "$0.081",
+      "note": "Runs: $0.081, $0.080, $0.082."
+    },
+    {
+      "label": "Average cost reduction with Bash on this task",
+      "value": "69%",
+      "note": "Calculated from the two averages."
+    }
+  ],
+  "verdict": "On this task, Bash lowered the average cost by 69%.",
+  "limits": [
+    "One task (a mechanical rename), one project of 14 files, one model, three runs per toolset.",
+    "The file-tool setup had four tools, not the larger toolbox described in the talk that inspired the test.",
+    "An earlier attempt that also exposed account MCP tools to both agents was discarded and not counted.",
+    "Costs are the CLI's reported figures for that day's pricing; the result may change with the task, model or tool prompts."
+  ],
+  "prompts": [
+    {
+      "title": "Rename task",
+      "file": "prompts/rename-task.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Headless run command (change --tools for each toolset)",
+      "file": "prompts/run-command.txt",
+      "kind": "command"
+    }
+  ],
+  "videos": {
+    "youtube": "https://www.youtube.com/shorts/YDWEkdoTN8E",
+    "instagram": null,
+    "tiktok": null,
+    "facebook": null
+  },
+  "sources": []
+}

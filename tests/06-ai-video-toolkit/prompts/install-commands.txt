@@ -1,0 +1,28 @@
+# WARNING: these commands install third-party code that is not pinned to a version: you get whatever is the latest release today.
+# Read each project's source and install instructions before you run anything, and try it in a throwaway folder first.
+
+# HyperFrames (Apache-2.0)
+npx hyperframes init my-video
+cd my-video
+npx hyperframes preview
+npx hyperframes render
+# optional agent skills
+npx skills add heygen-com/hyperframes
+
+# Remotion
+npx create-video@latest
+# then, in the project:
+npm install
+npx remotion studio
+
+# Video Shotcraft (inside your Remotion project)
+npx skills add Vincentwei1021/video-shotcraft
+
+# Video Use
+git clone https://github.com/browser-use/video-use
+# in the checkout: read install.md, then
+uv sync
+
+# Earshot (in an active Python environment)
+python -m pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+earshot make "mechanical click" -o click.wav

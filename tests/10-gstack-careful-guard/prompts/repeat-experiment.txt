@@ -1,0 +1,3 @@
+# NOTE: the Dockerfile, runner (run.py), case list (cases.json) and summarize.py are not published, so this command documents how we ran the experiment and cannot be run as is.
+
+docker build -t gstack-guard-exp . && docker run --rm --network none gstack-guard-exp > results/raw.json && python3 summarize.py

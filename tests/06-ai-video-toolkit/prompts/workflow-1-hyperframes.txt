@@ -1,0 +1,2 @@
+npx hyperframes check --json
+npx hyperframes render --fps 60 --output out/html-motion.mp4

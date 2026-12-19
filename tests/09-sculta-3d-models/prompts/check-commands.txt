@@ -1,0 +1,2 @@
+sculta eval --unit mm <your-model>.sculta
+sculta lint <your-model>.sculta

@@ -1,0 +1,1 @@
+Items reach the cart from our public shop API, and we have seen junk come through. Make `addItem` reject bad input with a clear error: the quantity must be a whole number from 1 to 999, and `priceCents` must be a whole number of cents, zero or more.

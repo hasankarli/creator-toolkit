@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "publishedNumber": 12,
+  "case": "12-ponytail",
+  "slug": "ponytail",
+  "title": "Ponytail Claims Half the Code. I Ran 80 Tests.",
+  "kind": "own-test",
+  "status": "published",
+  "tool": {
+    "name": "Ponytail",
+    "version": "5.4.0",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "license": "MIT"
+  },
+  "testedOn": "2026-12-17",
+  "publishedOn": "2026-12-18",
+  "claim": "The Ponytail README claims '-53% code, -41% time, -26% cost, -45% tokens' from a benchmark of 39 tasks on Opus 5.5 with 5 runs each. It is a Claude Code skill whose rule is to act like a lazy senior developer.",
+  "method": "We ran four small tickets (a percentage coupon, a late-fee bug, a CSV export, input validation on a cart add function) on a small Node order/invoice library we wrote, with 5 runs without Ponytail and 5 with it, on two models: 40 runs per model, 80 in all. 'With' means Claude Code plus Ponytail's own Claude hooks at level full; slash-command skills were not loaded. Each run was graded by 6 hidden checks (4 core, 2 edge) that the agent never saw and that ran outside its folder; the checks were validated to fail on the base code and pass on a reference solution. Lines of code are source lines added, with medians across runs.",
+  "setup": {
+    "models": [
+      "claude-opus-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "runs": 80,
+    "environment": "Claude Code 2.1.346, no API key; no user-level instructions, skills or MCP servers; Bash enabled; 4 tickets x 5 repeats x 2 arms per model"
+  },
+  "results": [
+    {
+      "label": "Source lines added, median change with Ponytail, Opus",
+      "value": "-39%",
+      "note": "Ponytail claims -53%; total 359 to 209 lines"
+    },
+    {
+      "label": "Source lines added, median change with Ponytail, Sonnet",
+      "value": "-33%",
+      "note": "Total 230 to 162 lines"
+    },
+    {
+      "label": "Output tokens, median change with Ponytail, Opus",
+      "value": "-27%",
+      "note": "Ponytail claims -45%"
+    },
+    {
+      "label": "Output tokens, median change with Ponytail, Sonnet",
+      "value": "-9%",
+      "note": null
+    },
+    {
+      "label": "Wall time, median change with Ponytail, Opus / Sonnet",
+      "value": "-20% / -7%",
+      "note": "Ponytail claims -41%"
+    },
+    {
+      "label": "Cost, median change with Ponytail, Opus / Sonnet",
+      "value": "-9% / +11%",
+      "note": "List-price equivalent from the CLI, not a bill; Ponytail claims -26%"
+    },
+    {
+      "label": "Core hidden checks passed with Ponytail, Opus / Sonnet (of 80 each)",
+      "value": "80 / 80",
+      "note": "Same without Ponytail"
+    },
+    {
+      "label": "Edge hidden checks passed with Ponytail, Opus (of 40)",
+      "value": "40",
+      "note": "39 of 40 without Ponytail"
+    },
+    {
+      "label": "Edge hidden checks passed with Ponytail, Sonnet (of 40)",
+      "value": "37",
+      "note": "40 of 40 without Ponytail"
+    },
+    {
+      "label": "Sonnet runs with Ponytail on the cart-limit ticket that let two lines of 600 merge into one line of 1200, past the 999 limit, of 5",
+      "value": "3",
+      "note": "0 of 5 without Ponytail; Opus with Ponytail 0 of 5, Opus without 1 of 5"
+    },
+    {
+      "label": "Test lines written, Opus, total without / with Ponytail",
+      "value": "470 / 208",
+      "note": "Median change -66%"
+    },
+    {
+      "label": "Test lines written, Sonnet, total without / with Ponytail",
+      "value": "100 / 92",
+      "note": "About the same"
+    },
+    {
+      "label": "Source lines added on the late-fee bug ticket, median change with Ponytail, Opus / Sonnet",
+      "value": "-62% / -83%",
+      "note": "All core and edge checks passed in both arms on both models"
+    },
+    {
+      "label": "Example pair on the late-fee bug ticket, Sonnet: changed lines without / with Ponytail",
+      "value": "17 / 2",
+      "note": "One example pair; both passed all 6 checks; ticket medians are 12 vs 2"
+    }
+  ],
+  "verdict": "My verdict: it really cuts code, just less than promised. Great for bug fixes, risky for rules and limits. Run it on Opus, and write the edge tests yourself.",
+  "limits": [
+    "My own small test app, four short tickets (15-30 s per run), five runs per arm, Claude Code 2.1.346, 17 Dec 2026.",
+    "Fewer lines is not the same as better code; the hidden checks do not reward writing tests, and Ponytail cut the tests Opus wrote.",
+    "Our setup differs from the README benchmark: different tasks, Bash enabled, only the hooks loaded, two models. The README numbers are the vendor's and were not reproduced.",
+    "Only one ticket (the cart limit) showed an edge miss, and only on Sonnet; the verdict about rules and limits rests on that one ticket.",
+    "Cost figures are the CLI's list-price equivalent, not a bill; Sonnet's cost rise is small in absolute terms (0.661 to 0.701 USD in total).",
+    "The add-on prompt was built from these results and was not tested on its own.",
+    "The ticket fixture project (the small order/invoice library the tickets run on) is not published, so these runs cannot be repeated from this page."
+  ],
+  "prompts": [
+    {
+      "title": "Add-on prompt (built from these results, NOT tested on its own)",
+      "file": "prompts/addon-prompt-untested.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Test ticket 1: percentage coupon",
+      "file": "prompts/ticket-1-coupon.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Test ticket 2: late-fee bug",
+      "file": "prompts/ticket-2-late-fee.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Test ticket 3: CSV export",
+      "file": "prompts/ticket-3-csv-export.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Test ticket 4: input validation (cart limit)",
+      "file": "prompts/ticket-4-validation.txt",
+      "kind": "prompt"
+    }
+  ],
+  "videos": {
+    "youtube": "https://www.youtube.com/shorts/MwQO9R-PAss",
+    "instagram": null,
+    "tiktok": null,
+    "facebook": null
+  },
+  "sources": [
+    {
+      "label": "Ponytail repository (MIT)",
+      "url": "https://github.com/DietrichGebert/ponytail"
+    }
+  ]
+}

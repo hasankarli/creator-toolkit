@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "publishedNumber": 4,
+  "case": "04-agent-checkpoint",
+  "slug": "agent-checkpoint",
+  "title": "Pause Your Coding Agent Before Final Checks",
+  "kind": "commentary",
+  "status": "published",
+  "tool": {
+    "name": "Agent checkpoint practice (executive summary before verification)",
+    "version": null,
+    "url": null,
+    "license": null
+  },
+  "testedOn": null,
+  "publishedOn": "2026-12-12",
+  "claim": "Armin Ronacher, in the AI Engineer talk \"Build the Workshop Before the Software Factory\", describes asking his coding agent for a short executive summary before it moves on to verification.",
+  "method": "We did not run a test. The video turns the speaker's practice into a habit: before the final checks, ask the agent what changed, why it chose that approach and what you should review, then give feedback before it verifies. The three questions, the feedback pause and the login-page example (session token in local storage) are our adaptation and an illustration, not a measured case.",
+  "setup": {
+    "models": [],
+    "runs": null,
+    "environment": null
+  },
+  "results": [],
+  "verdict": "Understand. Give feedback. Then verify.",
+  "limits": [
+    "Commentary and a suggested workflow; no test of our own and nothing measured.",
+    "The login example is illustrative, not a recorded agent session.",
+    "The checkpoint does not replace tests or code review.",
+    "The three questions and the feedback pause are our adaptation of the speaker's practice, not his exact method."
+  ],
+  "prompts": [
+    {
+      "title": "Checkpoint prompt",
+      "file": "prompts/checkpoint.txt",
+      "kind": "prompt"
+    }
+  ],
+  "videos": {
+    "youtube": "https://www.youtube.com/shorts/jijC9lRFk4k",
+    "instagram": null,
+    "tiktok": null,
+    "facebook": null
+  },
+  "sources": [
+    {
+      "label": "Armin Ronacher, \"Build the Workshop Before the Software Factory\" (AI Engineer), at 10:38",
+      "url": "https://www.youtube.com/watch?v=JNexz3Tbiu8&t=638s"
+    }
+  ]
+}

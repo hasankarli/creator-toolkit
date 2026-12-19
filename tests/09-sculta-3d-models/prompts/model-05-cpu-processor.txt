@@ -1,0 +1,11 @@
+# 05_cpu_processor: generation prompt
+
+Assignment (from the orchestrator): "CPU processor"
+
+Shared requirements: genuinely detailed, named parts, PBR materials, semantic bevels; assets 15-20 keep moving parts separate with sensible pivots.
+
+Design brief written by the generating model before authoring:
+
+45 mm substrate with side notches, stepped heat spreader with engraved-style label, SMD components, gold pin-1 mark, underside land grid and capacitors.
+
+Generator: Claude Sonnet 5.5 (claude-sonnet-5-5), writing Sculta-Pipe by hand. No external 3D generator, no downloaded meshes or textures.

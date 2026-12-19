@@ -1,0 +1,1 @@
+Add an `orders-csv` command to the CLI. It reads an orders JSON file (like data/orders.json) and prints CSV with the columns id, customer, date, items, total. `items` is the total quantity of all lines and `total` is the order total in euros with two decimals (e.g. 232.05). Accounting opens this file in a spreadsheet, and some customer names contain commas or quotes.

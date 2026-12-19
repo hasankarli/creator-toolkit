@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "publishedNumber": 6,
+  "case": "06-ai-video-toolkit",
+  "slug": "ai-video-toolkit",
+  "title": "5 GitHub Repos That Turn Your Coding Agent Into a Video Studio",
+  "kind": "toolkit",
+  "status": "published",
+  "tool": {
+    "name": "HyperFrames, Remotion, Video Shotcraft, Video Use, Earshot",
+    "version": "HyperFrames 0.10.41; Remotion 4.0.539; others not versioned",
+    "url": null,
+    "license": "HyperFrames Apache-2.0; Remotion source-available (Free License for eligible users); Video Shotcraft Apache-2.0; Video Use MIT; Earshot MIT"
+  },
+  "testedOn": null,
+  "publishedOn": "2026-12-13",
+  "claim": "The five repositories' own documentation describes turning HTML, React, screenshots, raw footage and plain-English requests into video and sound with a coding agent. Video Use's documented transcription path uses ElevenLabs Scribe.",
+  "method": "We ran one small demonstration per tool and showed the outputs on screen. HyperFrames and Remotion each rendered a new local composition at 1080 x 1920 and 60 fps. The Video Shotcraft device shot is a studio adaptation of its shot recipes, not an unmodified run of the repository. The Video Use shot used a local FFmpeg adapter, not the upstream transcription path, which found a silent gap in a local sample take and cut it with 30 ms fades. Earshot generated three sounds, a mechanical click, an air whoosh and a cinematic impact, which were measured and placed on picture cues. This is a tool tour: no task was scored and no tool was compared with another.",
+  "setup": {
+    "models": [],
+    "runs": null,
+    "environment": "Local studio machine; Node.js 22.19 or newer, FFmpeg, Python 3.10 or newer with uv"
+  },
+  "results": [
+    {
+      "label": "Procedural sound designs listed by the installed Earshot build",
+      "value": "922",
+      "note": "Installed catalog count at production time; describes designs the tool can render, not tested sounds."
+    },
+    {
+      "label": "Earshot sounds generated and placed in the film",
+      "value": "3",
+      "note": "Mechanical click, air whoosh, cinematic impact."
+    },
+    {
+      "label": "Output resolution and frame rate of the HyperFrames and Remotion demos",
+      "value": "1080 x 1920 at 60 fps",
+      "note": null
+    },
+    {
+      "label": "Fade length at each side of the Video Use-style silence cut",
+      "value": "30 ms",
+      "note": "Local FFmpeg adapter; no transcription API request was made."
+    }
+  ],
+  "verdict": null,
+  "limits": [
+    "Tool tour, not a benchmark: no tool was scored or compared.",
+    "The Video Shotcraft device film and the Video Use silence cut are local studio adaptations, labelled as such on screen.",
+    "Video Use's documented upstream transcription uses ElevenLabs Scribe and an API key; that path was not run.",
+    "The 922 count is the catalog size of the installed Earshot build and may differ in other builds.",
+    "Each demo was run once, on one machine.",
+    "The silence-cut command file (workflow 3) writes clean.mp4 in step 2 but measures final.mp4 in step 3; the source guide has the same two file names, so we left it as written. Measure the file you actually produced."
+  ],
+  "prompts": [
+    {
+      "title": "Install and quick-start commands for the five tools",
+      "file": "prompts/install-commands.txt",
+      "kind": "command"
+    },
+    {
+      "title": "15 prompts for Claude Code or Codex",
+      "file": "prompts/toolkit-15-prompts.txt",
+      "kind": "prompt"
+    },
+    {
+      "title": "Workflow 1: check and render a HyperFrames animation",
+      "file": "prompts/workflow-1-hyperframes.txt",
+      "kind": "command"
+    },
+    {
+      "title": "Workflow 3: detect silence, cut it locally and measure loudness",
+      "file": "prompts/workflow-3-silence-cut.txt",
+      "kind": "command"
+    }
+  ],
+  "videos": {
+    "youtube": "https://www.youtube.com/shorts/AhWWoK9ngfk",
+    "instagram": "https://www.instagram.com/hasankarlix/reel/Dg5XaxDxpVK/",
+    "tiktok": null,
+    "facebook": null
+  },
+  "sources": [
+    {
+      "label": "HyperFrames",
+      "url": "https://github.com/heygen-com/hyperframes"
+    },
+    {
+      "label": "Remotion documentation",
+      "url": "https://www.remotion.dev/docs/"
+    },
+    {
+      "label": "Remotion pricing and Free License eligibility",
+      "url": "https://www.remotion.dev/pricing"
+    },
+    {
+      "label": "Video Shotcraft",
+      "url": "https://github.com/Vincentwei1021/video-shotcraft"
+    },
+    {
+      "label": "Video Use",
+      "url": "https://github.com/browser-use/video-use"
+    },
+    {
+      "label": "Earshot",
+      "url": "https://github.com/Leonxlnx/earshot"
+    },
+    {
+      "label": "AI Video Creator Toolkit (full guide)",
+      "url": "https://github.com/hasankarli/creator-toolkit/tree/main/ai/ai-video-creator-toolkit"
+    }
+  ]
+}

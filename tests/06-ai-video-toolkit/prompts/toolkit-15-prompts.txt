@@ -1,0 +1,15 @@
+1. **Choose the engine.** Inspect this folder and tell me which single render engine fits the provided asset and shot. Specify one test render, its exact output path and how I can verify it.
+2. **HTML launch shot.** Turn my headline and three supplied product facts into a 4-second vertical HyperFrames composition. Animate the headline before the chart and keep the finished frame readable for a full second.
+3. **Seekable timeline.** Replace timers in my HyperFrames composition with one paused GSAP timeline. Check frames at 0, 1, 2 and 3 seconds in reverse order and render the MP4.
+4. **React comparison.** Build a Remotion chart with two clearly labeled series from my CSV. Parameterize the labels and values. Drive the reveal with frame time, render at 60 fps and inspect the frame at the peak.
+5. **Data sanity check.** Validate chart categories and units from my CSV. Drive layout through D3 scales and highlight only the comparison the narration names. Flag missing rows instead of inventing them.
+6. **One reusable component.** Make a Remotion `FeatureReveal` component with a title, supplied image, accent color and reveal frame. Show two examples with different timing from the same component.
+7. **Device-as-hero.** Use one Video Shotcraft recipe to storyboard a flat app screenshot becoming a tilted device. Keep the screen readable, light the bezel once, and align the callout with the feature being described.
+8. **3D with purpose.** Use Three.js or React Three Fiber to stage one device with key and rim lighting. Compare a 10° side reveal with a 22° orbit using stills and choose the one that preserves product detail.
+9. **Fix a weak cut.** Inspect the last frame before a scene change and the first frame after it. Match position and direction of the subject. Export a 2-second proof so I can judge the transition at speed.
+10. **Silence inventory.** Run FFmpeg silence detection at −36 dBFS for gaps of at least 0.5 s. Return the exact keep and cut intervals for my review and preserve the original footage.
+11. **Local edit.** Trim the approved keep ranges from my original file, use a 30 ms audio fade at each side of the join, then give me the measured before/after lengths and two frames around the cut.
+12. **Three effects.** Use Earshot to generate a mechanical click, an air whoosh and a low cinematic impact. Return the WAV files and the best matching design names. Keep the sound requests literal and short.
+13. **Sync the effect.** Find the visible contact frame in my cut and the SFX transient. Align the transient there and leave a short before-and-after export with voice playing.
+14. **Voice-first audio.** Mix my voice, licensed bed and SFX in three stems. Duck music under speech and report integrated LUFS and peak on the encoded video. Leave quiet space for the example sounds.
+15. **Export check.** Verify 1080 × 1920, constant 60 fps and 48 kHz stereo. Inspect first and last frames, captions, black frames and the CTA. List any visual or listening checks still pending.

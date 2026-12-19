@@ -1,0 +1,4 @@
+/usr/bin/time -l .venv/bin/mlxgen generate --model "$MODEL" \
+  --prompt 'A cinematic premium technology product reveal in a dark studio. A sleek graphite wireless speaker stands on a polished black pedestal. Cool turquoise edge lights sweep across its curved surface as the camera slowly dollies forward. Subtle atmospheric haze, realistic materials, elegant commercial lighting, shallow depth of field.' \
+  --width 512 --height 288 --frames 49 --fps 24 --steps 30 \
+  --seed 1001 --low-ram --metadata --output outputs/01-product-reveal.mp4

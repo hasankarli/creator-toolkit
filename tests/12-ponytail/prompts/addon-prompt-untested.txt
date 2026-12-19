@@ -1,0 +1,1 @@
+Before you finish: list every rule or limit this change touches (quantities, totals, dates, money, permissions). For each one, add a test for the edge cases: values exactly at the limit, just over it, and combined values that cross it together (like two lines of 600 against a 999 cart limit). Run the tests and fix anything that fails before you call it done.
