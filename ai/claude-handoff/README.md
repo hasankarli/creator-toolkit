@@ -31,7 +31,7 @@ Type `/` in Claude Code to see them. If they are missing, run `/reload-skills` o
 
 1. In the old chat, type `/handoff`. You can add a topic: `/handoff login-bug`.
 2. Open a new chat in the same project.
-3. Type `/pickup login-bug`. Without a topic, it reads the newest note.
+3. Type `/pickup login-bug`. Without a topic, it reads the newest note that is not marked done.
 
 Notes are saved on your computer in `~/.handoffs/<project>/<topic>.md`. You can open and edit them.
 
@@ -42,6 +42,7 @@ Notes are saved on your computer in `~/.handoffs/<project>/<topic>.md`. You can 
 - `/handoff` tells Claude not to write passwords or private data. That is an instruction, not a guarantee, so check the note.
 - Two projects with the same folder name share one notes folder.
 - Personal skills in `~/.claude/skills` do not load in Cowork or cloud sessions ([docs](https://code.claude.com/docs/en/skills)).
+- Don't wait too long. My own handoffs came at 207K to 359K tokens, and the new chats grew heavy again. The commands don't split a chat for you.
 - `/handoff` itself runs in the old chat, so it costs one more pass over that chat.
 
 ## Does it save anything?
@@ -59,6 +60,6 @@ Start light first: type `/context` in a new chat, turn off the tools you don't u
 
 ## Tested
 
-Used in the Claude desktop app on macOS, in December 2026: one note, picked up in two new chats. That is normal use, not a reliability test. Not tested on Windows or Linux.
+Used in the Claude desktop app on macOS, in December 2026: six notes, picked up in eight new chats, one of them in the terminal. The right note opened each time. After the latest edit I checked `/pickup` in one more new chat. That is normal use, not a reliability test. Not tested on Windows or Linux.
 
 The two `SKILL.md` files are under the MIT License ([LICENSE-CODE](../../LICENSE-CODE)). This page is CC BY 4.0 ([LICENSE](../../LICENSE)). Not affiliated with Anthropic.
